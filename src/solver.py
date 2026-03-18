@@ -145,11 +145,13 @@ class Game:
             'dc': 'Relic - Demon Card',
             'gb': 'Relic - Gravity Boots',
             'hg': 'Item - Holy Glasses',
+            'hs': 'Relic - Holy Symbol',
             'jo': 'Relic - Jewel of Open',
             'ls': 'Relic - Leap Stone',
             'rg': 'Item - Gold Ring',
             'rs': 'Item - Silver Ring',
             'sb': 'Item - Spike Breaker',
+            'st': 'Relic - Merman Statue',
         }
         progressions = []
         for progression_code in sorted(chars):
@@ -613,7 +615,7 @@ if __name__ == '__main__':
     Usage
     python solver.py
     '''
-    # TODO(sestren): Allow testing of single stages with requiring full seed generation
+    # TODO(sestren): Allow testing of single stages without requiring full seed generation
     parser = argparse.ArgumentParser()
     parser.add_argument('changes', help='Input a filepath to the changes JSON file', type=str)
     args = parser.parse_args()

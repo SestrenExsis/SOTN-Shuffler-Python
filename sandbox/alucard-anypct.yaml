@@ -1,0 +1,20 @@
+---
+Info:
+  Name: Alucard Any%
+  Description:
+    - Assumes the best outcome from the Prologue
+    - Leap Stone, Form of Mist, Soul of Bat, Silver Ring, Gold Ring, Holy Glasses, and Gravity Boots are required in First Castle
+Options:
+  Assign Power of Wolf relic a unique ID: true
+Solver:
+  - Action: Populate Goals
+    Name: Goal - Find Relic
+    Match:
+      Targets - Tags (Any):
+        - Consumable
+    Acquire Spike Breaker:
+      Item - Spike Breaker:
+        Minimum: 1
+  # All Significant Locations:
+  #     - Goal: Any New Significant Location
+  #     - Goal: Any Location on the Starting Layer

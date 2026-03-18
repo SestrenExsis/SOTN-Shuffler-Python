@@ -160,8 +160,9 @@ def shuffle_teleporters(teleporters, rng) -> dict:
         # NOTE(sestren): Disallow requiring pre-Shop Library Card to open Shortcut to Warp Rooms
         ('Castle Entrance, Fake Room with Teleporter to Warp Rooms', 'Long Library, Fake Room with Teleporter to Outer Wall'),
         # NOTE(sestren): Disallow requiring one-way paths to open Shortcut to Warp Rooms
-        ('Castle Entrance, Fake Room with Teleporter to Warp Rooms', "Royal Chapel, Fake Room with Teleporter to Olrox's Quarters"),
+        ('Castle Entrance, Fake Room with Teleporter to Warp Rooms', "Catacombs, Fake Room with Teleporter to Abandoned Mine"),
         ('Castle Entrance, Fake Room with Teleporter to Warp Rooms', "Colosseum, Fake Room with Teleporter to Olrox's Quarters"),
+        ('Castle Entrance, Fake Room with Teleporter to Warp Rooms', "Royal Chapel, Fake Room with Teleporter to Olrox's Quarters"),
     }
     for (source_a, source_b) in forbidden_links:
         # print((source_a, source_b))
@@ -482,12 +483,14 @@ if __name__ == '__main__':
         if option_key in (
             'Assign Power of Wolf relic a unique ID',
             'Clock hands show minutes and seconds instead of hours and minutes',
+            'Color-code each stage on the map',
             'Disable clipping on screen edge of Demon Switch Wall',
             'Disable clipping on screen edge of Left Gear Room Wall',
             'Disable clipping on screen edge of Pendulum Room Wall',
             'Disable clipping on screen edge of Snake Column Wall',
             'Disable clipping on screen edge of Tall Zig Zag Room Wall',
             'Enable debug mode',
+            'Normalize Ferryman Gate',
             'Normalize room connections',
             'Normalize sounds',
             'Normalize special effects',
@@ -504,6 +507,7 @@ if __name__ == '__main__':
     rng = {}
     # (initial_seed, rng, children)
     rng['Global'] = random.Random(initial_seed)
+    original_mapper_core = mapper.MapperData().get_core()
     while True:
         local_seed = rng['Global'].randint(MIN_SEED, MAX_SEED)
         rng['Local'] = random.Random(local_seed)
@@ -543,10 +547,10 @@ if __name__ == '__main__':
             'Underground Caverns': {},
             'Warp Rooms': {},
         }
-        mapper_core = mapper.MapperData().get_core()
+        mapper_core = copy.deepcopy(original_mapper_core)
         # Calculate teleporter changes
+        print('R', end='', flush=True)
         teleporters = {}
-        # Generate the seed regardless, so RNG can be independent of the setting
         if settings.get('Stage shuffler', {}).get('Shuffle connections between stages', False):
             shuffle_teleporters(mapper_core['Teleporters'], rng['Teleporters'])
             for (source_name, source) in mapper_core['Teleporters']['Sources'].items():
@@ -565,12 +569,14 @@ if __name__ == '__main__':
                     'Room': target['Stage'] + ', ' + target['Room'],
                     'Stage': target['Stage'],
                 }
+        print('Q', end='', flush=True)
         # Shuffle quest rewards (such as Relics)
         quest_shuffler_seed = rng['Quests'].randint(MIN_SEED, MAX_SEED)
         quest_rewards = shuffle_quests.process_operations(mapper_core['Quests'], quest_shuffler_seed, settings.get('Quest reward shuffler', {}))
         for quest_source_name in list(sorted(quest_rewards)):
             quest_target_name = quest_rewards[quest_source_name]
             mapper_core['Quests']['Sources'][quest_source_name]['Target Reward'] = quest_target_name
+        print('S', end='', flush=True)
         # print('Set starting seeds for each stage')
         for stage_name in sorted(stages.keys()):
             next_seed = rng['Stages'].randint(MIN_SEED, MAX_SEED)
@@ -745,6 +751,7 @@ if __name__ == '__main__':
                         'X': 256 * room_cols - room_left,
                         'Y': 256 * room_rows - room_top,
                     }
+        print('M', end='', flush=True)
         # Randomly place down stages one at a time
         stage_names = list(sorted(stages.keys() - {'Warp Rooms', 'Castle Center'}))
         rng['Castle Map'].shuffle(stage_names)
@@ -816,6 +823,7 @@ if __name__ == '__main__':
         if not valid_ind:
             # print('Gave up trying to find a valid arrangement of the stages; starting over from scratch')
             continue
+        print('C', end='', flush=True)
         changes = {
             'Boss Teleporters': {},
             'Castle Map': [],
@@ -914,7 +922,7 @@ if __name__ == '__main__':
                             }
                             break
                 if len(warp_room_cells.intersection(prev_cells)) > 0:
-                    print('W', end='', flush=True)
+                    print('w', end='', flush=True)
                     valid_ind = False
                     break
             for room_name in stage_changes['Rooms']:
@@ -952,6 +960,7 @@ if __name__ == '__main__':
                             pass
         if not valid_ind:
             continue
+        print('L', end='', flush=True)
         # Draw connection labels onto the loading rooms of the map
         if settings.get('Stage shuffler', {}).get('Loading room labels', 'None') != 'None':
             instructions = []
@@ -1040,6 +1049,7 @@ if __name__ == '__main__':
                 'Top': source_top,
                 'Left': source_left,
             }
+        print('V', end='', flush=True)
         # print('*********')
         validations = {
             '0 - Long Library to Castle Entrance': {
@@ -1135,10 +1145,10 @@ if __name__ == '__main__':
             chars.append(' ')
             string_size += 1
         seed_hint = ''.join(chars)
-        changes['Constants'] = {
-            'Message - Richter Mode Instructions 1': seed_hint,
-            'Message - Richter Mode Instructions 2': 'Beta Release 8      ',
-        }
+        if 'Constants' not in changes:
+            changes['Constants'] = {}
+        changes['Constants']['Message - Richter Mode Instructions 1'] = seed_hint
+        changes['Constants']['Message - Richter Mode Instructions 2'] = 'Beta Release 8      '
         # Normalize room connections
         if settings.get('Options', {}).get('Normalize room connections', False):
             for stage_name in normalizer.stages:

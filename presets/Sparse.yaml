@@ -297,6 +297,7 @@ Quest reward shuffler:
           Targets - Tags (None):
             - Banned - Sparse
             - Quality - Good
+            - Required
       - Action: Populate Pool
         Name: Pool - Prologue Reward - Consumable
         Match:

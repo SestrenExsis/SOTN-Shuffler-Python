@@ -1,0 +1,58 @@
+
+Solver:
+  - Start with a bunch of layer 0 goals
+  - Upon finding one of the layer 0 goals, use current state as new starting state and proceed to a bunch of layer 1 goals
+  - Upon finding one of the layer 1 goals, use current state as new starting state and proceed to a bunch of layer 2 goals
+  - Any time a one-way is found, add a required goal at that state to be able to loop back around
+
+Changes:
+  Base Drop Rates:
+    - Stage: Global
+      Index: 1
+      Value: 192
+    - Stage: Global
+      Index: 2
+      Value: 96
+    - Stage: Global
+      Index: 3
+      Value: 48
+  Mods:
+    - Mod: Assign Power of Wolf relic a unique ID
+      Enabled: true
+    - Mod: Clock hands show minutes and seconds instead of hours and minutes
+      Enabled: true
+    - Mod: Color-code each stage on the map
+      Enabled: true
+    - Mod: Disable clipping on screen edge of Demon Switch Wall
+      Enabled: true
+    - Mod: Disable clipping on screen edge of Left Gear Room Wall
+      Enabled: true
+    - Mod: Disable clipping on screen edge of Pendulum Room Wall
+      Enabled: true
+    - Mod: Disable clipping on screen edge of Snake Column Wall
+      Enabled: true
+    - Mod: Disable clipping on screen edge of Tall Zig Zag Room Wall
+      Enabled: true
+    - Mod: Enable debug mode
+      Enabled: false
+    - Mod: Normalize special effects
+      Enabled: true
+    - Mod: Normalize room connections
+      Enabled: true
+    - Mod: Normalize sounds
+      Enabled: true
+    - Mod: Normalize Ferryman Gate
+      Enabled: true
+    - Mod: Preserve unsaved map data
+      Enabled: true
+      Method: Revelation
+    - Mod: Prevent softlocks related to Death cutscene in Castle Entrance
+      Enabled: true
+    - Mod: Prevent softlocks related to Door behind Scylla
+      Enabled: true
+    - Mod: Shift wall in Plaque Room With Breakable Wall away from screen edge
+      Enabled: true
+    - Mod: Shuffle Pitch Black Spike Maze
+      Enabled: false
+    - Mod: Skip Maria cutscene in Alchemy Laboratory
+      Enabled: true

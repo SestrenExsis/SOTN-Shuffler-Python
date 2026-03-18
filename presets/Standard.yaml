@@ -94,6 +94,8 @@ Quest reward shuffler:
         Match:
           Targets - Tags (Any):
             - Accessory
+          Targets - Tags (None):
+            - Required
       - Action: Populate Pool
         Name: Pool - Prologue Reward - Consumable
         Match:

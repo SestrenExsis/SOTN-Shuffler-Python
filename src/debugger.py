@@ -10,11 +10,11 @@ import normalizer
 if __name__ == '__main__':
     '''
     Usage
-    python shuffler.py SETTINGS STAGE_VALIDATIONS --seed SEED
+    python debugger.py
     '''
-    stage_name = 'Underground Caverns'
-    hash_of_rooms = 'f47b26205006f1f03680c8cd447a496e5b28321f214f2e570ef678f1e5f903f1'
-    # f47b26205006f1f03680c8cd447a496e5b28321f214f2e570ef678f1e5f903f1
+    stage_name = 'Abandoned Mine'
+    hash_of_rooms = '2aaa899e74a53868bfa138d880d87101831a82176858c0e0faa8acce522d2581'
+    # 2aaa899e74a53868bfa138d880d87101831a82176858c0e0faa8acce522d2581
     with open(os.path.join('build', 'shuffler', stage_name, hash_of_rooms + '.json')) as mapper_data_json:
         mapper_data = json.load(mapper_data_json)
         mapper_data_json.close()

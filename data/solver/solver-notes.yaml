@@ -1,0 +1,73 @@
+---
+Castle Entrance, After Drawbridge (Ground):
+    - Castle Entrance, Cube of Zoe Room (Cube of Zoe)
+All Significant Locations:
+    - Goal: Any New Significant Location
+    - Goal: Any Location on the Starting Layer
+If you are forced to take a logical risk, then a new achievable goal is created that you can return to the previous location:
+    Achievable goals:
+        - Spike Breaker
+        - Echo of Bat
+        - Cube of Zoe
+        - Demon Card
+        - Jewel of Open
+        - Faerie Card
+        - Spirit Orb
+        - Faerie Scroll
+        - Soul of Wolf
+        - Power of Wolf
+        - Skill of Wolf
+        - Fire of Bat
+        - Power of Mist
+        - Gas Cloud
+    Required goals:
+        - Leap Stone
+        - Soul of Bat
+        - Form of Mist
+        - Gravity Boots
+        - Silver Ring
+        - Gold Ring
+        - Holy Glasses
+    # Final goal
+    'END': {
+        'Item - Spike Breaker': {
+            'Minimum': 1,
+        },
+        'Item - Silver Ring': {
+            'Minimum': 1,
+        },
+        'Item - Gold Ring': {
+            'Minimum': 1,
+        },
+        'Progression - Bat Transformation': True,
+        'Progression - Echolocation': True,
+        'Progression - Item Materialization': True,
+        'Progression - Mist Transformation': True,
+        'Progression - Summon Demon Familiar': True,
+        'Progression - Summon Ferryman': True,
+        'Progression - Unlock Blue Doors': True,
+        'Progression - Wolf Transformation': True,
+        'Status - Breakable Ceiling in Catwalk Crypt Broken': True,
+        'Status - Breakable Wall in Grand Staircase Broken': True,
+        'Status - DK Bridge Broken': True,
+        'Status - Pressure Plate in Marble Gallery Activated': True,
+        'Status - Shortcut Between Royal Chapel and Colosseum Unlocked': True,
+        'Status - Shortcut in Cube of Zoe Room Activated': True,
+        'Status - Shortcut to Underground Caverns Activated': True,
+        'Status - Shortcut to Warp Rooms Activated': True,
+        'Status - Stairwell Near Demon Switch Dislodged': True,
+        'Status - Switch in Abandoned Mine Pressed': True,
+        'Sections Visited': {
+            'All': {
+                'Abandoned Mine, Snake Column (Main)': True,
+                'Alchemy Laboratory, Cannon Room (Right Side)': True,
+                'Alchemy Laboratory, Tall Zig Zag Room (Main)': True,
+                'Clock Tower, Left Gear Room (Main)': True,
+                'Clock Tower, Right Gear Room (Main)': True,
+                'Royal Chapel, Pushing Statue Shortcut (Right Side)': True,
+                'Underground Caverns, Hidden Crystal Entrance (Main)': True,
+                'Underground Caverns, Right Ferryman Route (Left Side)': True,
+            },
+        },
+    },
+'''

@@ -1,0 +1,180 @@
+
+{
+    "Tilemaps": {
+        "Castle Entrance, Merman Room (Jewel Sword Room Passage)": {
+            "Stage": "Castle Entrance",
+            "Layer": "Foreground and Background",
+            "Pattern": [
+                "89",
+                ".6",
+                ".6",
+                ".6",
+                ".6",
+                "23"
+            ],
+            "Sources": [
+                {
+                    "Type": "Tilemap",
+                    "Room": "Castle Entrance, Merman Room",
+                    "Layer": "Foreground and Background",
+                    "Top": 32,
+                    "Left": 48,
+                    "Width": 1,
+                    "Height": 4,
+                    "Pattern X": 1,
+                    "Pattern Y": 1
+                },
+                {
+                    "Type": "Tilemap",
+                    "Room": "Castle Entrance, Merman Room",
+                    "Layer": "Foreground and Background",
+                    "Top": 22,
+                    "Left": 4,
+                    "Width": 1,
+                    "Height": 4,
+                    "Pattern X": 0,
+                    "Pattern Y": 1
+                }
+            ],
+            "Targets": [
+                {
+                    "Type": "Tilemap",
+                    "Room": "Castle Entrance, Merman Room",
+                    "Top": 21,
+                    "Left": 0,
+                    "Pattern": [
+                        "89",
+                        ".6",
+                        ".6",
+                        ".6",
+                        ".6",
+                        "23"
+                    ]
+                }
+            ]
+        },
+        "Catacombs, Pitch Black Spike Maze (Foreground and Background)": {
+            "Stage": "Catacombs",
+            "Layer": "Foreground and Background",
+            "Pattern": [
+                "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##",
+                "vvvvvvvvvvvvvvx@@@@vvvvvvvv@@@#",
+                "..............<@@x(........vv@@",
+                "..............<@@>...........vv",
+                "..............<@@>.............",
+                "..(x)...(^^^^^x@@>...(^^.......",
+                "..<@>...<@@@@@@@@>...<@@^^.....",
+                "..<@>...)vvvvvx@x(...)x@@@^^^^^",
+                "..<@>.........)x(.....<@@@@@@@@",
+                "..<@>.................<@@@@@@@@",
+                "..<@x^...............^x@@@@@@@@",
+                "^^x@@@^^^^^.........^@@@@@@@@@@",
+                "@@@@@@@@@@@^^^^^^^^^@@@@@@@@@@#",
+                "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##"
+            ],
+            "Sources": [
+                {
+                    "Room": "Catacombs, Pitch Black Spike Maze",
+                    "Source Top": 1,
+                    "Source Left": 9,
+                    "Source Width": 31,
+                    "Source Height": 14,
+                    "Pattern X": 0,
+                    "Pattern Y": 0
+                }
+            ],
+            "Targets": [
+                {
+                    "Room": "Catacombs, Pitch Black Spike Maze",
+                    "Target Top": 1,
+                    "Target Left": 9,
+                    "Target Pattern": [
+                        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##",
+                        "@@@@@>vvvvvvvvvvvvvvvvvvvvvv<@#",
+                        "v<@@>........................<@",
+                        "..<@>.........................v",
+                        "..<@>..........................",
+                        "..<@>...(^.....^^^^^^^)........",
+                        "..<@>...<@>...<@@@@@@@>........",
+                        "..)v(...<@@>^<@@@@@@@@>........",
+                        "........<@@@@@@@@@@@@@@>^......",
+                        "........<@@@@@@@@@@@@@@@@>....^",
+                        "........<@@@@@@@@@@@@@@@@@>^^<@",
+                        "........<@@@@@@@@@@@@@@@@@@@@@#",
+                        "^^^^^^^<@@@@@@@@@@@@@@@@@@@@@##",
+                        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@###"
+                    ]
+                }
+            ]
+        },
+        "Underground Caverns Background": {
+            "Stage": "Underground Caverns",
+            "Layer": "Background",
+            "Pattern": [
+                ";;;; ;;;",
+                ";;;; ;;;",
+                ";;;;    ",
+                ";;;;  ;;",
+                "        "
+            ],
+            "Sources": [
+                {
+                    "Room": "Underground Caverns, Hidden Crystal Entrance",
+                    "Source Top": 4,
+                    "Source Left": 5,
+                    "Source Width": 4,
+                    "Source Height": 4,
+                    "Pattern X": 0,
+                    "Pattern Y": 0
+                }
+            ],
+            "Targets": [
+                {
+                    "Room": "Underground Caverns, Crystal Bend",
+                    "Target Top": 4,
+                    "Target Left": 8,
+                    "Target Pattern": [
+                        "####",
+                        "|..|",
+                        "|..|",
+                        "####"
+                    ]
+                }
+            ]
+        },
+        "Underground Caverns Foreground 01": {
+            "Stage": "Underground Caverns",
+            "Layer": "Foreground",
+            "Pattern": [
+                "o==o #",
+                "|..|  ",
+                "|..|  ",
+                "o==o  "
+            ],
+            "Sources": [
+                {
+                    "Room": "Underground Caverns, Crystal Bend",
+                    "Source Top": 0,
+                    "Source Left": 0,
+                    "Source Width": 4,
+                    "Source Height": 4,
+                    "Pattern X": 0,
+                    "Pattern Y": 0
+                }
+            ],
+            "Targets": [
+                {
+                    "Room": "Underground Caverns, Crystal Bend",
+                    "Target Top": 4,
+                    "Target Left": 8,
+                    "Target Pattern": [
+                        "####",
+                        "|..|",
+                        "|..|",
+                        "####"
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,3 +1,6 @@
 [submodule "lib/SOTN-Patcher"]
 	path = lib/SOTN-Patcher
 	url = https://github.com/SestrenExsis/SOTN-Patcher.git
+[submodule "lib/BIN-Patcher"]
+	path = lib/BIN-Patcher
+	url = https://github.com/SestrenExsis/BIN-Patcher

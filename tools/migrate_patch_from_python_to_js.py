@@ -1,0 +1,632 @@
+
+# External libraries
+import argparse
+import json
+import os
+
+stages = {
+    'abandonedMine': {
+        'name': 'Abandoned Mine',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'bend': 'Bend',
+            'cerberusRoom': 'Cerberus Room',
+            'demonSwitch': 'Crumbling Stairwells With Demon Switch',
+            'lowerStairwell': 'Crumbling Stairwells With Mushrooms',
+            'demonCard': 'Demon Card Room',
+            'triggerTeleporterToCatacombs': 'Fake Room with Teleporter to Catacombs',
+            'triggerTeleporterToUndergroundCaverns': 'Fake Room with Teleporter to Underground Caverns',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'fourWayIntersection': 'Four-Way Intersection',
+            'karmaCoinRoom': 'Karma Coin Room',
+            'loadingRoomToCatacombs': 'Loading Room to Catacombs',
+            'loadingRoomToUndergroundCaverns': 'Loading Room to Underground Caverns',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'peanutsRoom': 'Peanuts Room',
+            'saveRoom': 'Save Room A',
+            'snakeColumn': 'Snake Column',
+            'venusWeedRoom': 'Venus Weed Room',
+            'wellLitSkullRoom': 'Well-Lit Skull Room',
+            'wolfsHeadColumn': "Wolf's Head Column",
+        }
+    },
+    'alchemyLaboratory': {
+        'name': 'Alchemy Laboratory',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'batCardRoom': 'Bat Card Room',
+            'bloodyZombieHallway': 'Bloody Zombie Hallway',
+            'blueDoorHallway': 'Blue Door Hallway',
+            'boxPuzzleRoom': 'Box Puzzle Room',
+            'cannonRoom': 'Cannon Room',
+            'clothCapeRoom': 'Cloth Cape Room',
+            'corridorToElevator': 'Corridor to Elevator',
+            'elevatorShaft': 'Elevator Shaft',
+            'emptyZigZagRoom': 'Empty Zig Zag Room',
+            'entryway': 'Entryway',
+            'exitToMarbleGallery': 'Exit to Marble Gallery',
+            'exitToRoyalChapel': 'Exit to Royal Chapel',
+            'triggerTeleporterToCastleEntrance': 'Fake Room with Teleporter to Castle Entrance',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'triggerTeleporterToRoyalChapel': 'Fake Room with Teleporter to Royal Chapel',
+            'glassVats': 'Glass Vats',
+            'heartMaxUpRoom': 'Heart Max-Up Room',
+            'loadingRoomToCastleEntrance': 'Loading Room to Castle Entrance',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'loadingRoomToRoyalChapel': 'Loading Room to Royal Chapel',
+            'redSkeletonLiftRoom': 'Red Skeleton Lift Room',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'saveRoomC': 'Save Room C',
+            'secretLifeMaxUpRoom': 'Secret Life Max-Up Room',
+            'shortZigZagRoom': 'Short Zig Zag Room',
+            'skillOfWolfRoom': 'Skill of Wolf Room',
+            'slograAndGaibonRoom': 'Slogra and Gaibon Room',
+            'sunglassesRoom': 'Sunglasses Room',
+            'tallSpittleboneRoom': 'Tall Spittlebone Room',
+            'tallZigZagRoom': 'Tall Zig Zag Room',
+            'tetrominoRoom': 'Tetromino Room',
+        }
+    },
+    'castleCenter': {
+        'name': 'Castle Center',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'centerCube': 'Center Cube',
+            'elevatorShaft': 'Elevator Shaft',
+            'triggerTeleporterToBO6': 'Fake Room with Teleporter to BO6',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'unknownRoomId02': 'Unknown Room ID 02',
+        }
+    },
+    'castleEntrance': {
+        'name': 'Castle Entrance',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'afterDrawbridge': 'After Drawbridge',
+            'atticEntrance': 'Attic Entrance',
+            'atticHallway': 'Attic Hallway',
+            'atticStaircase': 'Attic Staircase',
+            'cubeOfZoeRoom': 'Cube of Zoe Room',
+            'dropUnderPortcullis': 'Drop Under Portcullis',
+            'triggerTeleporterToAlchemyLaboratory': 'Fake Room with Teleporter to Alchemy Laboratory',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'triggerTeleporterToUndergroundCaverns': 'Fake Room with Teleporter to Underground Caverns',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'forestCutscene': 'Forest Cutscene',
+            'gargoyleRoom': 'Gargoyle Room',
+            'heartMaxUpRoom': 'Heart Max-Up Room',
+            'holyMailRoom': 'Holy Mail Room',
+            'jewelSwordRoom': 'Jewel Sword Room',
+            'lifeMaxUpRoom': 'Life Max-Up Room',
+            'loadingRoomToAlchemyLaboratory': 'Loading Room to Alchemy Laboratory',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'loadingRoomToUndergroundCaverns': 'Loading Room to Underground Caverns',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'meetingRoomWithDeath': 'Meeting Room With Death',
+            'mermanRoom': 'Merman Room',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'saveRoomC': 'Save Room C',
+            'shortcutToUndergroundCaverns': 'Shortcut to Underground Caverns',
+            'shortcutToWarpRooms': 'Shortcut to Warp Rooms',
+            'stairwellAfterDeath': 'Stairwell After Death',
+            'unknownRoom19': 'Unknown Room 19',
+            'unknownRoom20': 'Unknown Room 20',
+            'wargHallway': 'Warg Hallway',
+            'zombieHallway': 'Zombie Hallway',
+        }
+    },
+    'castleEntranceRevisited': {
+        'name': 'Castle Entrance Revisited',
+        'scope': {
+            'teleporters',
+        },
+        'rooms': {
+            'afterDrawbridge': 'After Drawbridge',
+            'atticEntrance': 'Attic Entrance',
+            'atticHallway': 'Attic Hallway',
+            'atticStaircase': 'Attic Staircase',
+            'cubeOfZoeRoom': 'Cube of Zoe Room',
+            'dropUnderPortcullis': 'Drop Under Portcullis',
+            'triggerTeleporterToAlchemyLaboratory': 'Fake Room with Teleporter to Alchemy Laboratory',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'triggerTeleporterToUndergroundCaverns': 'Fake Room with Teleporter to Underground Caverns',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'gargoyleRoom': 'Gargoyle Room',
+            'heartMaxUpRoom': 'Heart Max-Up Room',
+            'holyMailRoom': 'Holy Mail Room',
+            'jewelSwordRoom': 'Jewel Sword Room',
+            'lifeMaxUpRoom': 'Life Max-Up Room',
+            'loadingRoomToAlchemyLaboratory': 'Loading Room to Alchemy Laboratory',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'loadingRoomToUndergroundCaverns': 'Loading Room to Underground Caverns',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'meetingRoomWithDeath': 'Meeting Room With Death',
+            'mermanRoom': 'Merman Room',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'saveRoomC': 'Save Room C',
+            'shortcutToUndergroundCaverns': 'Shortcut to Underground Caverns',
+            'shortcutToWarpRooms': 'Shortcut to Warp Rooms',
+            'stairwellAfterDeath': 'Stairwell After Death',
+            'wargHallway': 'Warg Hallway',
+            'zombieHallway': 'Zombie Hallway',
+        }
+    },
+    'castleKeep': {
+        'name': 'Castle Keep',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'bend': 'Bend',
+            'dualPlatforms': 'Dual Platforms',
+            'triggerTeleporterToClockTower': 'Fake Room with Teleporter to Clock Tower',
+            'triggerTeleporterToRoyalChapel': 'Fake Room with Teleporter to Royal Chapel',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'falchionRoom': 'Falchion Room',
+            'ghostCardRoom': 'Ghost Card Room',
+            'keepArea': 'Keep Area',
+            'lionTorchPlatform': 'Lion Torch Platform',
+            'loadingRoomToClockTower': 'Loading Room to Clock Tower',
+            'loadingRoomToRoyalChapel': 'Loading Room to Royal Chapel',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'lowerAttic': 'Lower Attic',
+            'saveRoomA': 'Save Room A',
+            'tyrfingRoom': 'Tyrfing Room',
+            'upperAttic': 'Upper Attic',
+        }
+    },
+    'catacombs': {
+        'name': 'Catacombs',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'ballroomMaskRoom': 'Ballroom Mask Room',
+            'boneArkRoom': 'Bone Ark Room',
+            'catEyeCircletRoom': 'Cat-Eye Circlet Room',
+            'exitToAbandonedMine': 'Exit to Abandoned Mine',
+            'triggerTeleporterToAbandonedMine': 'Fake Room with Teleporter to Abandoned Mine',
+            'granfaloonsLair': "Granfaloon's Lair",
+            'hellfireBeastRoom': 'Hellfire Beast Room',
+            'icebrandRoom': 'Icebrand Room',
+            'leftLavaPath': 'Left Lava Path',
+            'loadingRoomToAbandonedMine': 'Loading Room to Abandoned Mine',
+            'mormegilRoom': 'Mormegil Room',
+            'pitchBlackSpikeMaze': 'Pitch Black Spike Maze',
+            'rightLavaPath': 'Right Lava Path',
+            'roomId00': 'Room ID 00',
+            'roomId02': 'Room ID 02',
+            'roomId04': 'Room ID 04',
+            'roomId05': 'Room ID 05',
+            'roomId14': 'Room ID 14',
+            'roomId19': 'Room ID 19',
+            'roomId20': 'Room ID 20',
+            'roomId21': 'Room ID 21',
+            'roomId22': 'Room ID 22',
+            'roomId23': 'Room ID 23',
+            'roomId25': 'Room ID 25',
+            'roomId26': 'Room ID 26',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'smallGremlinRoom': 'Small Gremlin Room',
+            'spikeBreakerRoom': 'Spike Breaker Room',
+            'walkArmorRoom': 'Walk Armor Room',
+        }
+    },
+    'clockTower': {
+        'name': 'Clock Tower',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'belfry': 'Belfry',
+            'exitToCourtyard': 'Exit to Courtyard',
+            'triggerTeleporterToCastleKeep': 'Fake Room with Teleporter to Castle Keep',
+            'triggerTeleporterToOuterWall': 'Fake Room with Teleporter to Outer Wall',
+            'fireOfBatRoom': 'Fire of Bat Room',
+            'healingMailRoom': 'Healing Mail Room',
+            'hiddenArmory': 'Hidden Armory',
+            'karasumansRoom': "Karasuman's Room",
+            'leftGearRoom': 'Left Gear Room',
+            'loadingRoomToCastleKeep': 'Loading Room to Castle Keep',
+            'loadingRoomToOuterWall': 'Loading Room to Outer Wall',
+            'openCourtyard': 'Open Courtyard',
+            'pathToKarasuman': 'Path to Karasuman',
+            'pendulumRoom': 'Pendulum Room',
+            'rightGearRoom': 'Right Gear Room',
+            'spire': 'Spire',
+            'stairwellToOuterWall': 'Stairwell to Outer Wall',
+        }
+    },
+    'colosseum': {
+        'name': 'Colosseum',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'arena': 'Arena',
+            'bladeMasterRoom': 'Blade Master Room',
+            'bloodCloakRoom': 'Blood Cloak Room',
+            'bottomOfElevatorShaft': 'Bottom of Elevator Shaft',
+            'triggerTeleporterToOlroxsQuarters': "Fake Room with Teleporter to Olrox's Quarters",
+            'triggerTeleporterToRoyalChapel': 'Fake Room with Teleporter to Royal Chapel',
+            'fountainRoom': 'Fountain Room',
+            'holySwordRoom': 'Holy Sword Room',
+            'leftSideArmory': 'Left-Side Armory',
+            'loadingRoomToOlroxsQuarters': "Loading Room to Olrox's Quarters",
+            'loadingRoomToRoyalChapel': 'Loading Room to Royal Chapel',
+            'passagewayBetweenArenaAndRoyalChapel': 'Passageway Between Arena and Royal Chapel',
+            'rightSideArmory': 'Right-Side Armory',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'spiralStaircases': 'Spiral Staircases',
+            'topOfElevatorShaft': 'Top of Elevator Shaft',
+            'topOfLeftSpiralStaircase': 'Top of Left Spiral Staircase',
+            'topOfRightSpiralStaircase': 'Top of Right Spiral Staircase',
+            'valhallaKnightRoom': 'Valhalla Knight Room',
+        }
+    },
+    'longLibrary': {
+        'name': 'Long Library',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'dhuronAndFleaArmorRoom': 'Dhuron and Flea Armor Room',
+            'dhuronAndFleaManRoom': 'Dhuron and Flea Man Room',
+            'exitToOuterWall': 'Exit to Outer Wall',
+            'faerieCardRoom': 'Faerie Card Room',
+            'triggerTeleporterToOuterWall': 'Fake Room with Teleporter to Outer Wall',
+            'fleaManRoom': 'Flea Man Room',
+            'footOfStaircase': 'Foot of Staircase',
+            'holyRodRoom': 'Holy Rod Room',
+            'lesserDemonArea': 'Lesser Demon Area',
+            'loadingRoomToOuterWall': 'Loading Room to Outer Wall',
+            'outsideShop': 'Outside Shop',
+            'saveRoomA': 'Save Room A',
+            'secretBookcaseRoom': 'Secret Bookcase Room',
+            'shop': 'Shop',
+            'spellbookArea': 'Spellbook Area',
+            'threeLayerRoom': 'Three Layer Room',
+        }
+    },
+    'marbleGallery': {
+        'name': 'Marble Gallery',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'alucartRoom': 'Alucart Room',
+            'beneathDropoff': 'Beneath Dropoff',
+            'beneathLeftTrapdoor': 'Beneath Left Trapdoor',
+            'beneathRightTrapdoor': 'Beneath Right Trapdoor',
+            'blueDoorRoom': 'Blue Door Room',
+            'clockRoom': 'Clock Room',
+            'dropoff': 'Dropoff',
+            'elevatorRoom': 'Elevator Room',
+            'emptyRoom': 'Empty Room',
+            'entrance': 'Entrance',
+            'triggerTeleporterToAlchemyLaboratory': 'Fake Room with Teleporter to Alchemy Laboratory',
+            'triggerTeleporterToCastleCenter': 'Fake Room with Teleporter to Castle Center',
+            'triggerTeleporterToCastleEntrance': 'Fake Room with Teleporter to Castle Entrance',
+            'triggerTeleporterToOlroxsQuarters': "Fake Room with Teleporter to Olrox's Quarters",
+            'triggerTeleporterToOuterWall': 'Fake Room with Teleporter to Outer Wall',
+            'triggerTeleporterToUndergroundCaverns': 'Fake Room with Teleporter to Underground Caverns',
+            'gravityBootsRoom': 'Gravity Boots Room',
+            'leftOfClockRoom': 'Left of Clock Room',
+            'loadingRoomToAlchemyLaboratory': 'Loading Room to Alchemy Laboratory',
+            'loadingRoomToCastleEntrance': 'Loading Room to Castle Entrance',
+            'loadingRoomToOlroxsQuarters': "Loading Room to Olrox's Quarters",
+            'loadingRoomToOuterWall': 'Loading Room to Outer Wall',
+            'loadingRoomToUndergroundCaverns': 'Loading Room to Underground Caverns',
+            'longHallway': 'Long Hallway',
+            'ouijaTableStairway': 'Ouija Table Stairway',
+            'pathwayAfterLeftStatue': 'Pathway After Left Statue',
+            'pathwayAfterRightStatue': 'Pathway After Right Statue',
+            'powerUpRoom': 'Power-Up Room',
+            'rightOfClockRoom': 'Right of Clock Room',
+            'sShapedHallways': 'S-Shaped Hallways',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'slingerStaircase': 'Slinger Staircase',
+            'spiritOrbRoom': 'Spirit Orb Room',
+            'stainedGlassCorner': 'Stained Glass Corner',
+            'stairwellToUndergroundCaverns': 'Stairwell to Underground Caverns',
+            'stopwatchRoom': 'Stopwatch Room',
+            'tallStainedGlassWindows': 'Tall Stained Glass Windows',
+            'threePaths': 'Three Paths',
+        }
+    },
+    'olroxsQuarters': {
+        'name': "Olrox's Quarters",
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'bottomOfStairwell': 'Bottom of Stairwell',
+            'catwalkCrypt': 'Catwalk Crypt',
+            'echoOfBatRoom': 'Echo of Bat Room',
+            'emptyCells': 'Empty Cells',
+            'emptyRoom': 'Empty Room',
+            'triggerTeleporterToColosseum': 'Fake Room with Teleporter to Colosseum',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'triggerTeleporterToRoyalChapel': 'Fake Room with Teleporter to Royal Chapel',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'garnetRoom': 'Garnet Room',
+            'grandStaircase': 'Grand Staircase',
+            'hammerAndBladeRoom': 'Hammer and Blade Room',
+            'loadingRoomToColosseum': 'Loading Room to Colosseum',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'loadingRoomToRoyalChapel': 'Loading Room to Royal Chapel',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'narrowHallwayToOlrox': 'Narrow Hallway to Olrox',
+            'olroxsRoom': "Olrox's Room",
+            'openCourtyard': 'Open Courtyard',
+            'prison': 'Prison',
+            'saveRoomA': 'Save Room A',
+            'secretOnyxRoom': 'Secret Onyx Room',
+            'skelerangRoom': 'Skelerang Room',
+            'swordCardRoom': 'Sword Card Room',
+            'tallShaft': 'Tall Shaft',
+        }
+    },
+    'outerWall': {
+        'name': 'Outer Wall',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'blueAxeKnightRoom': 'Blue Axe Knight Room',
+            'doppelgangerRoom': 'Doppelganger Room',
+            'elevatorShaftRoom': 'Elevator Shaft Room',
+            'exitToClockTower': 'Exit to Clock Tower',
+            'exitToMarbleGallery': 'Exit to Marble Gallery',
+            'triggerTeleporterToClockTower': 'Fake Room with Teleporter to Clock Tower',
+            'triggerTeleporterToLongLibrary': 'Fake Room with Teleporter to Long Library',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'triggerTeleporterToWarpRooms': 'Fake Room with Teleporter to Warp Rooms',
+            'garlicRoom': 'Garlic Room',
+            'garnetVaseRoom': 'Garnet Vase Room',
+            'gladiusRoom': 'Gladius Room',
+            'jewelKnucklesRoom': 'Jewel Knuckles Room',
+            'loadingRoomToClockTower': 'Loading Room to Clock Tower',
+            'loadingRoomToLongLibrary': 'Loading Room to Long Library',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'loadingRoomToWarpRooms': 'Loading Room to Warp Rooms',
+            'lowerMedusaRoom': 'Lower Medusa Room',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'secretPlatformRoom': 'Secret Platform Room',
+            'telescopeRoom': 'Telescope Room',
+            'topOfOuterWall': 'Top of Outer Wall',
+        }
+    },
+    'royalChapel': {
+        'name': 'Royal Chapel',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'chapelStaircase': 'Chapel Staircase',
+            'confessionalBooth': 'Confessional Booth',
+            'emptyRoom': 'Empty Room',
+            'triggerTeleporterToAlchemyLaboratory': 'Fake Room with Teleporter to Alchemy Laboratory',
+            'triggerTeleporterToCastleKeep': 'Fake Room with Teleporter to Castle Keep',
+            'triggerTeleporterToColosseum': 'Fake Room with Teleporter to Colosseum',
+            'triggerTeleporterToOlroxsQuarters': "Fake Room with Teleporter to Olrox's Quarters",
+            'gogglesRoom': 'Goggles Room',
+            'hippogryphRoom': 'Hippogryph Room',
+            'leftTower': 'Left Tower',
+            'loadingRoomToAlchemyLaboratory': 'Loading Room to Alchemy Laboratory',
+            'loadingRoomToCastleKeep': 'Loading Room to Castle Keep',
+            'loadingRoomToColosseum': 'Loading Room to Colosseum',
+            'loadingRoomToOlroxsQuarters': "Loading Room to Olrox's Quarters",
+            'middleTower': 'Middle Tower',
+            'nave': 'Nave',
+            'pushingStatueShortcut': 'Pushing Statue Shortcut',
+            'rightTower': 'Right Tower',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'silverRingRoom': 'Silver Ring Room',
+            'spikeHallway': 'Spike Hallway',
+            'statueLedge': 'Statue Ledge',
+            'walkwayBetweenTowers': 'Walkway Between Towers',
+            'walkwayLeftOfHippogryph': 'Walkway Left of Hippogryph',
+            'walkwayRightOfHippogryph': 'Walkway Right of Hippogryph',
+        }
+    },
+    'undergroundCaverns': {
+        'name': 'Underground Caverns',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'bandannaRoom': 'Bandanna Room',
+            'claymoreStairwell': 'Claymore Stairwell',
+            'crystalBend': 'Crystal Bend',
+            'crystalCloakRoom': 'Crystal Cloak Room',
+            'dKBridge': 'DK Bridge',
+            'dKButton': 'DK Button',
+            'exitToAbandonedMine': 'Exit to Abandoned Mine',
+            'exitToCastleEntrance': 'Exit to Castle Entrance',
+            'triggerTeleporterToAbandonedMine': 'Fake Room with Teleporter to Abandoned Mine',
+            'triggerTeleporterToBossSuccubus': 'Fake Room with Teleporter to Boss - Succubus',
+            'triggerTeleporterToCastleEntrance': 'Fake Room with Teleporter to Castle Entrance',
+            'triggerTeleporterToMarbleGallery': 'Fake Room with Teleporter to Marble Gallery',
+            'falseSaveRoom': 'False Save Room',
+            'hiddenCrystalEntrance': 'Hidden Crystal Entrance',
+            'holySymbolRoom': 'Holy Symbol Room',
+            'iceFloeRoom': 'Ice Floe Room',
+            'leftFerrymanRoute': 'Left Ferryman Route',
+            'loadingRoomToAbandonedMine': 'Loading Room to Abandoned Mine',
+            'loadingRoomToCastleEntrance': 'Loading Room to Castle Entrance',
+            'loadingRoomToMarbleGallery': 'Loading Room to Marble Gallery',
+            'longDrop': 'Long Drop',
+            'mealTicketsAndMoonstoneRoom': 'Meal Tickets and Moonstone Room',
+            'mermanStatueRoom': 'Merman Statue Room',
+            'pentagramRoom': 'Pentagram Room',
+            'plaqueRoomWithBreakableWall': 'Plaque Room With Breakable Wall',
+            'plaqueRoomWithLifeMaxUp': 'Plaque Room With Life Max-Up',
+            'rightFerrymanRoute': 'Right Ferryman Route',
+            'risingWaterRoom': 'Rising Water Room',
+            'roomId09': 'Room ID 09',
+            'roomId10': 'Room ID 10',
+            'roomId11': 'Room ID 11',
+            'roomId12': 'Room ID 12',
+            'roomId18': 'Room ID 18',
+            'roomId19': 'Room ID 19',
+            'saveRoomA': 'Save Room A',
+            'saveRoomB': 'Save Room B',
+            'saveRoomC': 'Save Room C',
+            'scyllaRoom': 'Scylla Room',
+            'scyllaWyrmRoom': 'Scylla Wyrm Room',
+            'smallStairwell': 'Small Stairwell',
+            'tallStairwell': 'Tall Stairwell',
+            'waterfall': 'Waterfall',
+        }
+    },
+    'warpRooms': {
+        'name': 'Warp Rooms',
+        'scope': {
+            'rooms',
+            'teleporters',
+        },
+        'rooms': {
+            'triggerTeleporterToAbandonedMine': 'Fake Room with Teleporter to Abandoned Mine',
+            'triggerTeleporterToCastleEntrance': 'Fake Room with Teleporter to Castle Entrance',
+            'triggerTeleporterToCastleKeep': 'Fake Room with Teleporter to Castle Keep',
+            'triggerTeleporterToOlroxsQuarters': "Fake Room with Teleporter to Olrox's Quarters",
+            'triggerTeleporterToOuterWall': 'Fake Room with Teleporter to Outer Wall',
+            'loadingRoomToAbandonedMine': 'Loading Room to Abandoned Mine',
+            'loadingRoomToCastleEntrance': 'Loading Room to Castle Entrance',
+            'loadingRoomToCastleKeep': 'Loading Room to Castle Keep',
+            'loadingRoomToOlroxsQuarters': "Loading Room to Olrox's Quarters",
+            'loadingRoomToOuterWall': 'Loading Room to Outer Wall',
+            'warpRoomToAbandonedMine': 'Warp Room to Abandoned Mine',
+            'warpRoomToCastleEntrance': 'Warp Room to Castle Entrance',
+            'warpRoomToCastleKeep': 'Warp Room to Castle Keep',
+            'warpRoomToOlroxsQuarters': "Warp Room to Olrox's Quarters",
+            'warpRoomToOuterWall': 'Warp Room to Outer Wall',
+        }
+    },
+}
+
+if __name__ == '__main__':
+    '''
+    Usage
+    python migrate_patch_from_python_to_js.py SOURCE TARGET
+    '''
+    parser = argparse.ArgumentParser()
+    parser.add_argument('source', help='Input a filepath to the Python-generated patch file', type=str)
+    parser.add_argument('target', help='Input a filepath for the output JSON', type=str)
+    args = parser.parse_args()
+    with (
+        open(os.path.normpath(args.source)) as source_file,
+        open(os.path.normpath(args.target), 'w') as target_file,
+    ):
+        source = json.load(source_file)
+        target = {
+            'authors': [
+                'Sestren',
+            ],
+            'description': [],
+            'changes': [],
+        }
+        # Merge - File Select Messages
+        merge = {}
+        merge['messages'] = {
+            'richterModeInstructions1.data=': source['Changes']['Constants']['Message - Richter Mode Instructions 1'],
+            'richterModeInstructions2.data=': source['Changes']['Constants']['Message - Richter Mode Instructions 2'],
+        }
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'File Select Messages',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # Merge - Rooms and Stages
+        merge = {}
+        merge['castleMap.data='] = source['Changes']['Castle Map']
+        merge['castleMapReveals.data='] = {
+            'left': source['Changes']['Castle Map Reveals'][0]['Left'],
+            'top': source['Changes']['Castle Map Reveals'][0]['Top'],
+            'bytesPerRow': source['Changes']['Castle Map Reveals'][0]['Bytes Per Row'],
+            'rows': source['Changes']['Castle Map Reveals'][0]['Rows'],
+            'grid': source['Changes']['Castle Map Reveals'][0]['Grid'],
+        }
+        merge['stages'] = {}
+        for stage_property in stages.keys():
+            if 'rooms' not in stages[stage_property]['scope']:
+                continue
+            stage_name = stages[stage_property]['name']
+            merge['stages'][stage_property] = {
+                'rooms': {},
+            }
+            for (room_property, room_name) in stages[stage_property]['rooms'].items():
+                merge['stages'][stage_property]['rooms'][room_property] = {
+                    'left=': source['Changes']['Stages'][stage_name]['Rooms'][stage_name + ', ' + room_name]['Left'],
+                    'top=': source['Changes']['Stages'][stage_name]['Rooms'][stage_name + ', ' + room_name]['Top'],
+                }
+        merge['teleporters'] = {}
+        for teleporter_name in source['Changes']['Teleporters'].keys():
+            source_stage = teleporter_name.split(', ')[0].replace(' ', '')
+            target_stage = teleporter_name.split(', ')[1][len('Fake Room with Teleporter to '):].replace(' ', '')
+            teleporter_property = f'from{source_stage}To{target_stage}'
+            stage_name = source['Changes']['Teleporters'][teleporter_name]['Stage']
+            room_name = source['Changes']['Teleporters'][teleporter_name]['Room'].split(', ')[1]
+            stage_property = None
+            room_property = None
+            for candidate_stage_property in stages.keys():
+                if 'teleporters' not in stages[candidate_stage_property]['scope']:
+                    continue
+                if stages.get(candidate_stage_property, {}).get('name', None) == stage_name:
+                    stage_property = candidate_stage_property
+                    for (candidate_room_property, candidate_room_name) in stages[stage_property]['rooms'].items():
+                        if candidate_room_name == room_name:
+                            room_property = candidate_room_property
+                            merge['teleporters'][teleporter_property] = {
+                                'playerX=': source['Changes']['Teleporters'][teleporter_name]['Player X'],
+                                'playerY=': source['Changes']['Teleporters'][teleporter_name]['Player Y'],
+                                'roomOffset=': f'{stage_property}.{room_property}',
+                                'targetStageId=': stage_property,
+                            }
+                            break
+                    break
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Castle Map',
+                'Castle Map Reveals',
+                'Rooms',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        json.dump(target, target_file, indent='    ', sort_keys=True)

@@ -553,6 +553,54 @@ enemy_groups = {
     'Venus Weed': ('venusWeed', 'venusWeedFinalForm'),
 }
 
+unique_item_drops = {
+    'Location - Castle Entrance, After Drawbridge (Life Max-Up)': ('castleEntrance', 'dropLifeMaxUp1'),
+    'Location - Castle Entrance, Life Max-Up Room (Life Max-Up)': ('castleEntrance', 'dropLifeMaxUp2'),
+    'Location - Castle Entrance, Shortcut to Underground Caverns (Life Max-Up)': ('castleEntrance', 'dropLifeMaxUp3'),
+    'Location - Castle Entrance, Heart Max-Up Room (Heart Max-Up)': ('castleEntrance', 'dropHeartMaxUp1'),
+    'Location - Castle Entrance, Shortcut to Warp Rooms (Heart Max-Up)': ('castleEntrance', 'dropHeartMaxUp2'),
+    'Location - Catacombs, Ballroom Mask Room (Heart Max-Up)': ('catacombs', 'dropHeartMaxUp1'),
+    'Location - Catacombs, Room ID 19 (Heart Max-Up)': ('catacombs', 'dropHeartMaxUp2'),
+    'Location - Marble Gallery, Pathway After Right Statue (Heart Max-Up)': ('marbleGallery', 'dropHeartMaxUp1'),
+    'Location - Marble Gallery, Power-Up Room (Heart Max-Up)': ('marbleGallery', 'dropHeartMaxUp2'),
+    'Location - Marble Gallery, Pathway After Left Statue (Life Max-Up)': ('marbleGallery', 'dropLifeMaxUp1'),
+    'Location - Marble Gallery, Power-Up Room (Life Max-Up)': ('marbleGallery', 'dropLifeMaxUp2'),
+    'Location - Marble Gallery, Gravity Boots Room (Hammer)': ('marbleGallery', 'dropHammer1'),
+    'Location - Marble Gallery, Spirit Orb Room (Hammer)': ('marbleGallery', 'dropHammer2'),
+    'Location - Reverse Caverns, Item Drop 1 (Shiitake)': ('reverseCaverns', 'dropShiitake1'),
+    'Location - Reverse Caverns, Item Drop 3 (Shiitake)': ('reverseCaverns', 'dropShiitake2'),
+    'Location - Reverse Caverns, Item Drop 9 (Shiitake)': ('reverseCaverns', 'dropShiitake3'),
+    'Location - Reverse Caverns, Item Drop 10 (Shiitake)': ('reverseCaverns', 'dropShiitake4'),
+    'Location - Reverse Caverns, Item Drop 16 (Meal Ticket)': ('reverseCaverns', 'dropMealTicket1'),
+    'Location - Reverse Caverns, Item Drop 17 (Meal Ticket)': ('reverseCaverns', 'dropMealTicket2'),
+    'Location - Reverse Caverns, Item Drop 18 (Meal Ticket)': ('reverseCaverns', 'dropMealTicket3'),
+    'Location - Reverse Caverns, Item Drop 19 (Meal Ticket)': ('reverseCaverns', 'dropMealTicket4'),
+    'Location - Reverse Caverns, Item Drop 20 (Meal Ticket)': ('reverseCaverns', 'dropMealTicket5'),
+    'Location - Reverse Caverns, Item Drop 14 (Zircon)': ('reverseCaverns', 'dropZircon1'),
+    'Location - Reverse Caverns, Item Drop 21 (Zircon)': ('reverseCaverns', 'dropZircon2'),
+    'Location - Reverse Caverns, Item Drop 6 (Life Max-Up)': ('reverseCaverns', 'dropLifeMaxUp1'),
+    'Location - Reverse Caverns, Item Drop 12 (Life Max-Up)': ('reverseCaverns', 'dropLifeMaxUp2'),
+    'Location - Reverse Caverns, Item Drop 7 (Heart Max-Up)': ('reverseCaverns', 'dropHeartMaxUp1'),
+    'Location - Reverse Caverns, Item Drop 15 (Heart Max-Up)': ('reverseCaverns', 'dropHeartMaxUp2'),
+    'Location - Underground Caverns, DK Bridge (Life Max-Up)': ('undergroundCaverns', 'dropLifeMaxUp1'),
+    'Location - Underground Caverns, Ice Floe Room (Life Max-Up)': ('undergroundCaverns', 'dropLifeMaxUp2'),
+    'Location - Underground Caverns, Plaque Room With Life Max-Up (Life Max-Up)': ('undergroundCaverns', 'dropLifeMaxUp3'),
+    'Location - Underground Caverns, Right Ferryman Route (Life Max-Up)': ('undergroundCaverns', 'dropLifeMaxUp4'),
+    'Location - Underground Caverns, Room ID 18 (Life Max-Up)': ('undergroundCaverns', 'dropLifeMaxUp5'),
+    'Location - Underground Caverns, Exit to Castle Entrance (Shiitake)': ('undergroundCaverns', 'dropShiitake1'),
+    'Location - Underground Caverns, Ice Floe Room (Shiitake)': ('undergroundCaverns', 'dropShiitake2'),
+    'Location - Underground Caverns, Tall Stairwell (Shiitake)': ('undergroundCaverns', 'dropShiitake3'),
+    'Location - Underground Caverns, Waterfall (Shiitake)': ('undergroundCaverns', 'dropShiitake4'),
+    'Location - Underground Caverns, Ice Floe Room (Toadstool)': ('undergroundCaverns', 'dropToadstool1'),
+    'Location - Underground Caverns, Waterfall (Toadstool)': ('undergroundCaverns', 'dropToadstool2'),
+    'Location - Underground Caverns, DK Bridge (Heart Max-Up)': ('undergroundCaverns', 'dropHeartMaxUp1'),
+    'Location - Underground Caverns, Plaque Room With Breakable Wall and Left Ferryman Route (Heart Max-Up)': ('undergroundCaverns', 'dropHeartMaxUp2'),
+    # 'Location - XXX, YYY (ZZZ)': ('xxx', 'zzz'),
+    # 'Location - Abandoned Mine, Demon Card Room (Demon Card)': ('abandonedMine', 'dropUnusedItem'),
+    # 'Location - Alchemy Laboratory, Bat Card Room (Bat Card)': ('alchemyLaboratory', 'dropUnusedItem'),
+    # 'Location - Alchemy Laboratory, Skill of Wolf Room (Skill of Wolf)': ('alchemyLaboratory', 'zzzYYY'),
+}
+
 if __name__ == '__main__':
     '''
     Usage
@@ -646,9 +694,10 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # Merge - Quest Rewards
-        merge = {}
-        merge['enemyDefinitions'] = {}
+        # Merge - Quest Rewards (Enemy Drops)
+        merge = {
+            'enemyDefinitions': {},
+        }
         for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
             if not quest_name.startswith('Enemy - '):
                 continue
@@ -666,6 +715,45 @@ if __name__ == '__main__':
                 if enemy_property not in merge['enemyDefinitions']:
                     merge['enemyDefinitions'][enemy_property] = {}
                 merge['enemyDefinitions'][enemy_property][drop_property] = reward_property
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Quest Rewards',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # Merge - Quest Rewards (Unique Item Drops)
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if not quest_name.startswith('Location - '):
+                continue
+            if not reward_name.startswith('Item - '):
+                continue
+            (stage_property, location_property) = (None, None)
+            if quest_name in unique_item_drops:
+                (stage_property, location_property) = unique_item_drops[quest_name]
+            else:
+                (stage_name, location_name) = quest_name[len('Location - '):-1].split(' (')
+                stage_property = stage_name.replace('-', '').replace("'", '').split(', ')[0]
+                stage_property = ''.join(stage_property.split(' '))
+                stage_property = stage_property[0].lower() + stage_property[1:]
+                location_property = location_name.replace('-', '').replace("'", '').split(', ')[0]
+                location_property = 'drop' + ''.join(location_property.split(' '))
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            if 'stages' not in merge:
+                merge['stages'] = {}
+            if stage_property not in merge['stages']:
+                merge['stages'][stage_property] = {}
+            if 'constants' not in merge['stages'][stage_property]:
+                merge['stages'][stage_property]['constants'] = {}
+            if 'uniqueItemDrops' not in merge['stages'][stage_property]['constants']:
+                merge['stages'][stage_property]['constants']['uniqueItemDrops'] = {}
+            if location_property + '=' in merge['stages'][stage_property]['constants']['uniqueItemDrops']:
+                print(location_property, 'already exists in', stage_name)
+            merge['stages'][stage_property]['constants']['uniqueItemDrops'][location_property + '='] = reward_property
         current_change = {
             'changeType': 'merge',
             'description': [

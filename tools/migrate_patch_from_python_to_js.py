@@ -536,6 +536,23 @@ stages = {
     },
 }
 
+enemy_groups = {
+    'Axe Knight, Type A': ('axeKnightA', ),
+    'Axe Knight, Type B': ('axeKnightB', ),
+    'Blue Venus Weed': ('blueVenusWeed', 'blueVenusWeedFinalForm'),
+    'Bone Ark': ('boneArk', 'boneArk2'),
+    'Cave Troll': ('caveTroll', ),
+    'Cloaked Knight': ('cloakedKnight', ),
+    'Corner Guard': ('cornerGuard', ),
+    'Corpseweed': ('corpseweed', 'corpseweed2'),
+    'Ctulhu': ('ctulhu', ),
+    'Flying Zombie': ('flyingZombie', 'flyingZombie2'),
+    'Medusa Head': ('medusaHead', 'medusaHeadGolden'),
+    'Merman': ('mermanTypeA', 'mermanTypeB'),
+    'Spectral Sword, Type A': ('spectralSwordTypeA', 'spectralSwordTypeA2'),
+    'Venus Weed': ('venusWeed', 'venusWeedFinalForm'),
+}
+
 if __name__ == '__main__':
     '''
     Usage
@@ -625,6 +642,34 @@ if __name__ == '__main__':
                 'Castle Map',
                 'Castle Map Reveals',
                 'Rooms',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # Merge - Quest Rewards
+        merge = {}
+        merge['enemyDefinitions'] = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if not quest_name.startswith('Enemy - '):
+                continue
+            (enemy_name, drop_name) = quest_name[len('Enemy - '):-1].split(' (')
+            enemy_properties = set(enemy_groups.get(enemy_name, []))
+            enemy_property = enemy_name.replace(',', '').replace("'", '')
+            enemy_property = ''.join(enemy_property.split(' '))
+            enemy_property = enemy_property[0].lower() + enemy_property[1:]
+            enemy_properties.add(enemy_property)
+            drop_property = 'rareItemId=' if drop_name == 'Rare Drop' else 'uncommonItemId='
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            for enemy_property in enemy_properties:
+                if enemy_property not in merge['enemyDefinitions']:
+                    merge['enemyDefinitions'][enemy_property] = {}
+                merge['enemyDefinitions'][enemy_property][drop_property] = reward_property
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Quest Rewards',
             ],
             'merge': merge,
         }

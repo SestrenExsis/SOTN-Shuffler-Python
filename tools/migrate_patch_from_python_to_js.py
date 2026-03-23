@@ -601,6 +601,41 @@ unique_item_drops = {
     # 'Location - Alchemy Laboratory, Skill of Wolf Room (Skill of Wolf)': ('alchemyLaboratory', 'zzzYYY'),
 }
 
+relic_locations = {}
+
+relic_ids = {
+    'relicSoulOfBat': 0,
+    'relicFireOfBat': 1,
+    'relicEchoOfBat': 2,
+    'relicForceOfEcho': 3,
+    'reliSoulOfWolf': 4,
+    'relicPowerOfWolf': 5,
+    'relicSkillOfWolf': 6,
+    'relicFormOfMist': 7,
+    'relicPowerOfMist': 8,
+    'relicGasCloud': 9,
+    'relicCubeOfZoe': 10,
+    'relicSpiritOrb': 11,
+    'relicGravityBoots': 12,
+    'relicLeapStone': 13,
+    'relicHolySymbol': 14,
+    'relicFaerieScroll': 15,
+    'relicJewelOfOpen': 16,
+    'relicMermanStatue': 17,
+    'relicBatCard': 18,
+    'relicGhostCard': 19,
+    'relicFaerieCard': 20,
+    'relicDemonCard': 21,
+    'relicSwordCard': 22,
+    'relicSpriteCard': 23,
+    'relicNosedevilCard': 24,
+    'relicHeartOfVlad': 25,
+    'relicToothOfVlad': 26,
+    'relicRibOfVlad': 27,
+    'relicRingOfVlad': 28,
+    'relicEyeOfVlad': 29,
+}
+
 if __name__ == '__main__':
     '''
     Usage
@@ -762,4 +797,52 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
+        # Merge - Quest Rewards (Relic Orbs)
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if not quest_name.startswith('Location - '):
+                continue
+            if not reward_name.startswith('Relic - '):
+                continue
+            if quest_name == 'Location - Long Library, Shop (Jewel of Open)':
+                # Jewel of Open needs to be handled differently from most other relics
+                continue
+            (stage_property, location_property) = (None, None)
+            if quest_name in relic_locations:
+                (stage_property, location_property) = relic_locations[quest_name]
+            else:
+                (stage_name, location_name) = quest_name[len('Location - '):-1].split(' (')
+                stage_property = stage_name.replace('-', '').replace("'", '').split(', ')[0]
+                stage_property = ''.join(stage_property.split(' '))
+                stage_property = stage_property[0].lower() + stage_property[1:]
+                location_property = location_name.replace(' of ', ' Of ').split(', ')[0]
+                location_property = 'relic' + ''.join(location_property.split(' '))
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            if 'stages' not in merge:
+                merge['stages'] = {}
+            if stage_property not in merge['stages']:
+                merge['stages'][stage_property] = {}
+            if 'entities' not in merge['stages'][stage_property]:
+                merge['stages'][stage_property]['entities'] = {}
+            if 'horizontal' not in merge['stages'][stage_property]['entities']:
+                merge['stages'][stage_property]['entities']['horizontal'] = {}
+            merge['stages'][stage_property]['entities']['horizontal'][location_property] = {
+                'params=': relic_ids.get(reward_property, reward_property),
+            }
+            if 'vertical' not in merge['stages'][stage_property]['entities']:
+                merge['stages'][stage_property]['entities']['vertical'] = {}
+            merge['stages'][stage_property]['entities']['vertical'][location_property] = {
+                'params=': relic_ids.get(reward_property, reward_property),
+            }
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Quest Rewards',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # TODO: Jewel of Open
         json.dump(target, target_file, indent='    ', sort_keys=True)

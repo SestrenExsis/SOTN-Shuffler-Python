@@ -603,6 +603,64 @@ unique_item_drops = {
 
 relic_locations = {}
 
+prologue_rewards = {
+    # 'Special - Name Code Bonus Equipment (Axe Lord Armor)': "Item - Axe Lord Armor",
+    # 'Special - Name Code Bonus Equipment (Lapis Lazuli)': "Item - Lapis Lazuli",
+    # 'Special - Prologue Bonus Equipment (Heart Refresh)': "Item - Elixir",
+    # 'Special - Prologue Bonus Equipment (Neutron Bomb)': "Item - Bat Pentagram",
+    # 'Special - Prologue Bonus Equipment (Potion)': "Item - Strength Potion",
+}
+
+starting_equipment = {
+    'Special - Starting Equipment (Alucard Mail)': {
+        'property': 'alucardMail',
+        'writes': [
+            ('0x000F50FC', -297),
+            ('0x000F59CC', -297),
+            ('0x041A92D8', -128),
+        ],
+    },
+    'Special - Starting Equipment (Alucard Shield)': {
+        'property': 'alucardShield',
+        'writes': [
+            ('0x000F5060', -128),
+            ('0x000F59B4', -128),
+            ('0x041A92D6', -128),
+        ],
+    },
+    'Special - Starting Equipment (Alucard Sword)': {
+        'property': 'alucardSword',
+        'writes': [
+            ('0x000F5000', -128),
+            ('0x000F59A8', -128),
+            ('0x041A92D4', -128),
+        ],
+    },
+    'Special - Starting Equipment (Dragon Helm)': {
+        'property': 'dragonHelm',
+        'writes': [
+            ('0x000F50C0', -297),
+            ('0x000F59C0', -297),
+            ('0x041A92DA', -128),
+        ],
+    },
+    'Special - Starting Equipment (Necklace of J)': {
+        'property': 'necklaceOfJ',
+        'writes': [
+            ('0x000F517C', -297),
+            ('0x000F59E4', -297),
+            ('0x041A92DE', -128),
+        ],
+    },
+    'Special - Starting Equipment (Twilight Cloak)': {
+        'property': 'twilightCloak',
+        'writes': [
+            ('0x000F5138', -297),
+            ('0x000F59D8', -297),
+            ('0x041A92DC', -128),
+        ],
+    },
+}
 
 if __name__ == '__main__':
     '''
@@ -724,7 +782,7 @@ if __name__ == '__main__':
         current_change = {
             'changeType': 'merge',
             'description': [
-                'Quest Rewards',
+                'Enemy Drops',
             ],
             'merge': merge,
         }
@@ -763,7 +821,7 @@ if __name__ == '__main__':
         current_change = {
             'changeType': 'merge',
             'description': [
-                'Quest Rewards',
+                'Unique Item Drops',
             ],
             'merge': merge,
         }
@@ -810,12 +868,12 @@ if __name__ == '__main__':
         current_change = {
             'changeType': 'merge',
             'description': [
-                'Quest Rewards',
+                'Relic Orbs',
             ],
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # TODO: Bone Scimitar drops
+        # Bone Scimitar drops
         merge = {}
         for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
             if not quest_name.startswith('Special - Guaranteed Drop'):
@@ -823,11 +881,12 @@ if __name__ == '__main__':
             if not reward_name.startswith('Item - '):
                 continue
             bone_scimitar_color = quest_name[:-1].split(' (')[1].split(', ')[1]
+            bone_scimitar_color = bone_scimitar_color[0].lower() + bone_scimitar_color[1:]
             reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
             reward_property = ''.join(reward_property.split(' '))
             reward_property = reward_property[0].lower() + reward_property[1:]
             print(reward_property, aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, 0x80))
-            shiftedItemId = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, 0x80) - 0x80
+            shifted_item_id = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, 0x80) - 0x80
             if 'stages' not in merge:
                 merge['stages'] = {}
             if 'castleEntrance' not in merge['stages']:
@@ -836,15 +895,40 @@ if __name__ == '__main__':
                 merge['stages']['castleEntrance']['constants'] = {}
             if 'boneScimitarDrops' not in merge['stages']['castleEntrance']['constants']:
                 merge['stages']['castleEntrance']['constants']['boneScimitarDrops'] = {}
-            merge['stages']['castleEntrance']['constants']['boneScimitarDrops'][bone_scimitar_color] = shiftedItemId
+            merge['stages']['castleEntrance']['constants']['boneScimitarDrops'][bone_scimitar_color + '.data='] = shifted_item_id
         current_change = {
             'changeType': 'merge',
             'description': [
-                'Quest Rewards',
+                'Bone Scimitar drops',
             ],
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # TODO: Jewel of Open
         # TODO: Starting equipment
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if quest_name not in starting_equipment:
+                continue
+            write_info = starting_equipment[quest_name]
+            equipment_property = write_info['property']
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            for (write_property, value_offset) in write_info.get('writes', []):
+                shifted_item_id = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, value_offset) - value_offset
+                if 'startingEquipment' not in merge:
+                    merge['startingEquipment'] = {}
+                if equipment_property not in merge['startingEquipment']:
+                    merge['startingEquipment'][equipment_property] = {}
+                merge['startingEquipment'][equipment_property][write_property + '.data='] = shifted_item_id
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Starting equipment',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # TODO: Prologue bonuses
+        # TODO: Jewel of Open
         json.dump(target, target_file, indent='    ', sort_keys=True)

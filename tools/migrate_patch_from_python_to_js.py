@@ -603,14 +603,6 @@ unique_item_drops = {
 
 relic_locations = {}
 
-prologue_rewards = {
-    # 'Special - Name Code Bonus Equipment (Axe Lord Armor)': "Item - Axe Lord Armor",
-    # 'Special - Name Code Bonus Equipment (Lapis Lazuli)': "Item - Lapis Lazuli",
-    # 'Special - Prologue Bonus Equipment (Heart Refresh)': "Item - Elixir",
-    # 'Special - Prologue Bonus Equipment (Neutron Bomb)': "Item - Bat Pentagram",
-    # 'Special - Prologue Bonus Equipment (Potion)': "Item - Strength Potion",
-}
-
 starting_equipment = {
     'Special - Starting Equipment (Alucard Mail)': {
         'property': 'alucardMail',
@@ -660,6 +652,14 @@ starting_equipment = {
             ('0x041A92DC', -128),
         ],
     },
+}
+
+starting_rewards = {
+    'Special - Name Code Bonus Equipment (Axe Lord Armor)': ('axeLordArmor', -297),
+    'Special - Name Code Bonus Equipment (Lapis Lazuli)': ('lapisLazuli', -297),
+    'Special - Prologue Bonus Equipment (Heart Refresh)': ('heartRefresh', -128),
+    'Special - Prologue Bonus Equipment (Neutron Bomb)': ('neutronBomb', -128),
+    'Special - Prologue Bonus Equipment (Potion)': ('potion', -128),
 }
 
 if __name__ == '__main__':
@@ -929,6 +929,26 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # TODO: Prologue bonuses
+        # Starting rewards
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if quest_name not in starting_rewards:
+                continue
+            (equipment_property, value_offset) = starting_rewards[quest_name]
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            shifted_item_id = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, value_offset) + value_offset
+            if 'startingRewards' not in merge:
+                merge['startingRewards'] = {}
+            merge['startingRewards'][equipment_property + '.data='] = shifted_item_id
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Starting rewards',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
         # TODO: Jewel of Open
         json.dump(target, target_file, indent='    ', sort_keys=True)

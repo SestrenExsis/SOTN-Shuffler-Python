@@ -904,7 +904,7 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # TODO: Starting equipment
+        # Starting equipment
         merge = {}
         for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
             if quest_name not in starting_equipment:
@@ -950,5 +950,38 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # TODO: Jewel of Open
+        # Jewel of Open
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if quest_name != 'Location - Long Library, Shop (Jewel of Open)':
+                continue
+            if not reward_name.startswith('Relic - '):
+                continue
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            if 'stages' not in merge:
+                merge['stages'] = {}
+            if 'longLibrary' not in merge['stages']:
+                merge['stages']['longLibrary'] = {}
+            if 'constants' not in merge['stages']['longLibrary']:
+                merge['stages']['longLibrary']['constants'] = {}
+            if 'messages' not in merge['stages']['longLibrary']['constants']:
+                merge['stages']['longLibrary']['constants']['messages'] = {}
+            relic_id = aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property)
+            relic_name = reward_name.split(' - ')[1]
+            merge['stages']['longLibrary']['constants']['messages']['shopItemName1.data='] = relic_name
+            merge['stages']['longLibrary']['constants']['shopRelics.data='] = [
+                relic_id,
+                None,
+            ]
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Relic Orbs',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
+        # Write out target file
         json.dump(target, target_file, indent='    ', sort_keys=True)

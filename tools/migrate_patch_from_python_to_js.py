@@ -915,7 +915,7 @@ if __name__ == '__main__':
             reward_property = ''.join(reward_property.split(' '))
             reward_property = reward_property[0].lower() + reward_property[1:]
             for (write_property, value_offset) in write_info.get('writes', []):
-                shifted_item_id = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, value_offset) - value_offset
+                shifted_item_id = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, value_offset) + value_offset
                 if 'startingEquipment' not in merge:
                     merge['startingEquipment'] = {}
                 if equipment_property not in merge['startingEquipment']:

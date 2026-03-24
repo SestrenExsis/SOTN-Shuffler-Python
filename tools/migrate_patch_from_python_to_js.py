@@ -603,38 +603,6 @@ unique_item_drops = {
 
 relic_locations = {}
 
-relic_ids = {
-    'relicSoulOfBat': 0,
-    'relicFireOfBat': 1,
-    'relicEchoOfBat': 2,
-    'relicForceOfEcho': 3,
-    'reliSoulOfWolf': 4,
-    'relicPowerOfWolf': 5,
-    'relicSkillOfWolf': 6,
-    'relicFormOfMist': 7,
-    'relicPowerOfMist': 8,
-    'relicGasCloud': 9,
-    'relicCubeOfZoe': 10,
-    'relicSpiritOrb': 11,
-    'relicGravityBoots': 12,
-    'relicLeapStone': 13,
-    'relicHolySymbol': 14,
-    'relicFaerieScroll': 15,
-    'relicJewelOfOpen': 16,
-    'relicMermanStatue': 17,
-    'relicBatCard': 18,
-    'relicGhostCard': 19,
-    'relicFaerieCard': 20,
-    'relicDemonCard': 21,
-    'relicSwordCard': 22,
-    'relicSpriteCard': 23,
-    'relicNosedevilCard': 24,
-    'relicHeartOfVlad': 25,
-    'relicToothOfVlad': 26,
-    'relicRibOfVlad': 27,
-    'relicRingOfVlad': 28,
-    'relicEyeOfVlad': 29,
-}
 
 if __name__ == '__main__':
     '''
@@ -644,12 +612,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('source', help='Input a filepath to the Python-generated patch file', type=str)
     parser.add_argument('target', help='Input a filepath for the output JSON', type=str)
+    parser.add_argument('aliases', help='Input a filepath for the aliases JSON', type=str)
     args = parser.parse_args()
     with (
         open(os.path.normpath(args.source)) as source_file,
+        open(os.path.normpath(args.aliases)) as aliases_file,
         open(os.path.normpath(args.target), 'w') as target_file,
     ):
         source = json.load(source_file)
+        aliases = json.load(aliases_file)
         target = {
             'authors': [
                 'Sestren',
@@ -829,12 +800,12 @@ if __name__ == '__main__':
             if 'horizontal' not in merge['stages'][stage_property]['entities']:
                 merge['stages'][stage_property]['entities']['horizontal'] = {}
             merge['stages'][stage_property]['entities']['horizontal'][location_property] = {
-                'params=': relic_ids.get(reward_property, reward_property),
+                'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
             }
             if 'vertical' not in merge['stages'][stage_property]['entities']:
                 merge['stages'][stage_property]['entities']['vertical'] = {}
             merge['stages'][stage_property]['entities']['vertical'][location_property] = {
-                'params=': relic_ids.get(reward_property, reward_property),
+                'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
             }
         current_change = {
             'changeType': 'merge',
@@ -844,5 +815,36 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
+        # TODO: Bone Scimitar drops
+        merge = {}
+        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
+            if not quest_name.startswith('Special - Guaranteed Drop'):
+                continue
+            if not reward_name.startswith('Item - '):
+                continue
+            bone_scimitar_color = quest_name[:-1].split(' (')[1].split(', ')[1]
+            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
+            reward_property = ''.join(reward_property.split(' '))
+            reward_property = reward_property[0].lower() + reward_property[1:]
+            print(reward_property, aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, 0x80))
+            shiftedItemId = aliases.get('_values', {}).get('itemDropIds', {}).get(reward_property, 0x80) - 0x80
+            if 'stages' not in merge:
+                merge['stages'] = {}
+            if 'castleEntrance' not in merge['stages']:
+                merge['stages']['castleEntrance'] = {}
+            if 'constants' not in merge['stages']['castleEntrance']:
+                merge['stages']['castleEntrance']['constants'] = {}
+            if 'boneScimitarDrops' not in merge['stages']['castleEntrance']['constants']:
+                merge['stages']['castleEntrance']['constants']['boneScimitarDrops'] = {}
+            merge['stages']['castleEntrance']['constants']['boneScimitarDrops'][bone_scimitar_color] = shiftedItemId
+        current_change = {
+            'changeType': 'merge',
+            'description': [
+                'Quest Rewards',
+            ],
+            'merge': merge,
+        }
+        target['changes'].append(current_change)
         # TODO: Jewel of Open
+        # TODO: Starting equipment
         json.dump(target, target_file, indent='    ', sort_keys=True)

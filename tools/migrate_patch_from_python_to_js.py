@@ -807,17 +807,23 @@ if __name__ == '__main__':
             reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
             reward_property = ''.join(reward_property.split(' '))
             reward_property = reward_property[0].lower() + reward_property[1:]
-            if 'stages' not in merge:
-                merge['stages'] = {}
-            if stage_property not in merge['stages']:
-                merge['stages'][stage_property] = {}
-            if 'constants' not in merge['stages'][stage_property]:
-                merge['stages'][stage_property]['constants'] = {}
-            if 'uniqueItemDrops' not in merge['stages'][stage_property]['constants']:
-                merge['stages'][stage_property]['constants']['uniqueItemDrops'] = {}
-            if location_property + '=' in merge['stages'][stage_property]['constants']['uniqueItemDrops']:
-                print(location_property, 'already exists in', stage_name)
-            merge['stages'][stage_property]['constants']['uniqueItemDrops'][location_property + '='] = reward_property
+            stage_properties = [
+                stage_property,
+            ]
+            if stage_property == 'castleEntrance':
+                stage_properties.append('castleEntranceRevisited')
+            for stage_property in stage_properties:
+                if 'stages' not in merge:
+                    merge['stages'] = {}
+                if stage_property not in merge['stages']:
+                    merge['stages'][stage_property] = {}
+                if 'constants' not in merge['stages'][stage_property]:
+                    merge['stages'][stage_property]['constants'] = {}
+                if 'uniqueItemDrops' not in merge['stages'][stage_property]['constants']:
+                    merge['stages'][stage_property]['constants']['uniqueItemDrops'] = {}
+                if location_property + '=' in merge['stages'][stage_property]['constants']['uniqueItemDrops']:
+                    print(location_property, 'already exists in', stage_name)
+                merge['stages'][stage_property]['constants']['uniqueItemDrops'][location_property + '='] = reward_property
         current_change = {
             'changeType': 'merge',
             'description': [
@@ -836,35 +842,37 @@ if __name__ == '__main__':
             if quest_name == 'Location - Long Library, Shop (Jewel of Open)':
                 # Jewel of Open needs to be handled differently from most other relics
                 continue
-            (stage_property, location_property) = (None, None)
-            if quest_name in relic_locations:
-                (stage_property, location_property) = relic_locations[quest_name]
-            else:
-                (stage_name, location_name) = quest_name[len('Location - '):-1].split(' (')
-                stage_property = stage_name.replace('-', '').replace("'", '').split(', ')[0]
-                stage_property = ''.join(stage_property.split(' '))
-                stage_property = stage_property[0].lower() + stage_property[1:]
-                location_property = location_name.replace(' of ', ' Of ').split(', ')[0]
-                location_property = 'relic' + ''.join(location_property.split(' '))
+            (stage_name, location_name) = quest_name[len('Location - '):-1].split(' (')
+            stage_property = stage_name.replace('-', '').replace("'", '').split(', ')[0]
+            stage_property = ''.join(stage_property.split(' '))
+            stage_property = stage_property[0].lower() + stage_property[1:]
+            location_property = location_name.replace(' of ', ' Of ').split(', ')[0]
+            location_property = 'relic' + ''.join(location_property.split(' '))
             reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
             reward_property = ''.join(reward_property.split(' '))
             reward_property = reward_property[0].lower() + reward_property[1:]
-            if 'stages' not in merge:
-                merge['stages'] = {}
-            if stage_property not in merge['stages']:
-                merge['stages'][stage_property] = {}
-            if 'entities' not in merge['stages'][stage_property]:
-                merge['stages'][stage_property]['entities'] = {}
-            if 'horizontal' not in merge['stages'][stage_property]['entities']:
-                merge['stages'][stage_property]['entities']['horizontal'] = {}
-            merge['stages'][stage_property]['entities']['horizontal'][location_property] = {
-                'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
-            }
-            if 'vertical' not in merge['stages'][stage_property]['entities']:
-                merge['stages'][stage_property]['entities']['vertical'] = {}
-            merge['stages'][stage_property]['entities']['vertical'][location_property] = {
-                'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
-            }
+            stage_properties = [
+                stage_property,
+            ]
+            if stage_property == 'castleEntrance':
+                stage_properties.append('castleEntranceRevisited')
+            for stage_property in stage_properties:
+                if 'stages' not in merge:
+                    merge['stages'] = {}
+                if stage_property not in merge['stages']:
+                    merge['stages'][stage_property] = {}
+                if 'entities' not in merge['stages'][stage_property]:
+                    merge['stages'][stage_property]['entities'] = {}
+                if 'horizontal' not in merge['stages'][stage_property]['entities']:
+                    merge['stages'][stage_property]['entities']['horizontal'] = {}
+                merge['stages'][stage_property]['entities']['horizontal'][location_property] = {
+                    'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
+                }
+                if 'vertical' not in merge['stages'][stage_property]['entities']:
+                    merge['stages'][stage_property]['entities']['vertical'] = {}
+                merge['stages'][stage_property]['entities']['vertical'][location_property] = {
+                    'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
+                }
         current_change = {
             'changeType': 'merge',
             'description': [
@@ -975,6 +983,7 @@ if __name__ == '__main__':
                 relic_id,
                 None,
             ]
+            merge['stages']['longLibrary']['constants']['shopMenuCheck.data='] = 100 + relic_id
         current_change = {
             'changeType': 'merge',
             'description': [

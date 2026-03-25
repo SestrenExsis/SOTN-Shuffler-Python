@@ -725,8 +725,8 @@ if __name__ == '__main__':
                 }
         merge['teleporters'] = {}
         for teleporter_name in source['Changes']['Teleporters'].keys():
-            source_stage = teleporter_name.split(', ')[0].replace(' ', '')
-            target_stage = teleporter_name.split(', ')[1][len('Fake Room with Teleporter to '):].replace(' ', '')
+            source_stage = teleporter_name.split(', ')[0].replace("'", '').replace(' ', '')
+            target_stage = teleporter_name.split(', ')[1][len('Fake Room with Teleporter to '):].replace("'", '').replace(' ', '')
             teleporter_property = f'from{source_stage}To{target_stage}'
             stage_name = source['Changes']['Teleporters'][teleporter_name]['Stage']
             room_name = source['Changes']['Teleporters'][teleporter_name]['Room'].split(', ')[1]

@@ -1148,7 +1148,7 @@ if __name__ == '__main__':
         if 'Constants' not in changes:
             changes['Constants'] = {}
         changes['Constants']['Message - Richter Mode Instructions 1'] = seed_hint
-        changes['Constants']['Message - Richter Mode Instructions 2'] = 'Beta Release 8      '
+        changes['Constants']['Message - Richter Mode Instructions 2'] = 'using NodeJS Patcher'
         # Normalize room connections
         if settings.get('Options', {}).get('Normalize room connections', False):
             for stage_name in normalizer.stages:

@@ -596,12 +596,323 @@ unique_item_drops = {
     'Location - Underground Caverns, DK Bridge (Heart Max-Up)': ('undergroundCaverns', 'dropHeartMaxUp1'),
     'Location - Underground Caverns, Plaque Room With Breakable Wall and Left Ferryman Route (Heart Max-Up)': ('undergroundCaverns', 'dropHeartMaxUp2'),
     # 'Location - XXX, YYY (ZZZ)': ('xxx', 'zzz'),
-    # 'Location - Abandoned Mine, Demon Card Room (Demon Card)': ('abandonedMine', 'dropUnusedItem'),
-    # 'Location - Alchemy Laboratory, Bat Card Room (Bat Card)': ('alchemyLaboratory', 'dropUnusedItem'),
-    # 'Location - Alchemy Laboratory, Skill of Wolf Room (Skill of Wolf)': ('alchemyLaboratory', 'zzzYYY'),
 }
 
-relic_locations = {}
+major_locations = {
+    # (default_entity_type, param_if_item, drop_property_if_item)
+    'Location - Abandoned Mine, Demon Card Room (Demon Card)': {
+        'Relic': {
+            'stages.abandonedMine.entities.horizontal.relicDemonCard.entityTypeId=': 11,
+            'stages.abandonedMine.entities.horizontal.relicDemonCard.params=': '=RELICID',
+            'stages.abandonedMine.entities.vertical.relicDemonCard.entityTypeId=': 11,
+            'stages.abandonedMine.entities.vertical.relicDemonCard.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.abandonedMine.entities.horizontal.relicDemonCard.entityTypeId=': 12,
+            'stages.abandonedMine.entities.horizontal.relicDemonCard.params=': 2,
+            'stages.abandonedMine.entities.vertical.relicDemonCard.entityTypeId=': 12,
+            'stages.abandonedMine.entities.vertical.relicDemonCard.params=': 2,
+            'stages.abandonedMine.constants.uniqueItemDrops.dropUnusedItem=': '=ITEMID',
+        },
+    },
+    'Location - Alchemy Laboratory, Bat Card Room (Bat Card)': {
+        'Relic': {
+            'stages.alchemyLaboratory.constants.breakableContainerDrops.batCard=': '=RELICID',
+        },
+    },
+    'Location - Alchemy Laboratory, Skill of Wolf Room (Skill of Wolf)': {
+        'Relic': {
+            'stages.alchemyLaboratory.constants.breakableContainerDrops.skillOfWolf=': '=RELICID',
+        },
+    },
+    'Location - Castle Entrance, After Drawbridge (Power of Wolf)': {
+        'Relic': {
+            'stages.castleEntrance.entities.horizontal.relicPowerOfWolf.entityTypeId=': 11,
+            'stages.castleEntrance.entities.horizontal.relicPowerOfWolf.params=': '=RELICID',
+            'stages.castleEntrance.entities.vertical.relicPowerOfWolf.entityTypeId=': 11,
+            'stages.castleEntrance.entities.vertical.relicPowerOfWolf.params=': '=RELICID',
+            'stages.castleEntranceRevisited.entities.horizontal.relicPowerOfWolf.entityTypeId=': 11,
+            'stages.castleEntranceRevisited.entities.horizontal.relicPowerOfWolf.params=': '=RELICID',
+            'stages.castleEntranceRevisited.entities.vertical.relicPowerOfWolf.entityTypeId=': 11,
+            'stages.castleEntranceRevisited.entities.vertical.relicPowerOfWolf.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.castleEntrance.entities.horizontal.relicPowerOfWolf.entityTypeId=': 12,
+            'stages.castleEntrance.entities.horizontal.relicPowerOfWolf.params=': 3,
+            'stages.castleEntrance.entities.vertical.relicPowerOfWolf.entityTypeId=': 12,
+            'stages.castleEntrance.entities.vertical.relicPowerOfWolf.params=': 3,
+            'stages.castleEntrance.constants.uniqueItemDrops.dropUnusedItem=': '=ITEMID',
+            'stages.castleEntranceRevisited.entities.horizontal.relicPowerOfWolf.entityTypeId=': 12,
+            'stages.castleEntranceRevisited.entities.horizontal.relicPowerOfWolf.params=': 3,
+            'stages.castleEntranceRevisited.entities.vertical.relicPowerOfWolf.entityTypeId=': 12,
+            'stages.castleEntranceRevisited.entities.vertical.relicPowerOfWolf.params=': 3,
+            'stages.castleEntranceRevisited.constants.uniqueItemDrops.dropUnusedItem=': '=ITEMID',
+        },
+    },
+    'Location - Castle Entrance, Cube of Zoe Room (Cube of Zoe)': {
+        'Relic': {
+            'stages.castleEntrance.entities.horizontal.relicCubeOfZoe.entityTypeId=': 11,
+            'stages.castleEntrance.entities.horizontal.relicCubeOfZoe.params=': '=RELICID',
+            'stages.castleEntrance.entities.vertical.relicCubeOfZoe.entityTypeId=': 11,
+            'stages.castleEntrance.entities.vertical.relicCubeOfZoe.params=': '=RELICID',
+            'stages.castleEntranceRevisited.entities.horizontal.relicCubeOfZoe.entityTypeId=': 11,
+            'stages.castleEntranceRevisited.entities.horizontal.relicCubeOfZoe.params=': '=RELICID',
+            'stages.castleEntranceRevisited.entities.vertical.relicCubeOfZoe.entityTypeId=': 11,
+            'stages.castleEntranceRevisited.entities.vertical.relicCubeOfZoe.params=': '=RELICID',
+        },
+    },
+    'Location - Castle Keep, Ghost Card Room (Ghost Card)': {
+        'Relic': {
+            'stages.castleKeep.entities.horizontal.relicGhostCard.entityTypeId=': 11,
+            'stages.castleKeep.entities.horizontal.relicGhostCard.params=': '=RELICID',
+            'stages.castleKeep.entities.vertical.relicGhostCard.entityTypeId=': 11,
+            'stages.castleKeep.entities.vertical.relicGhostCard.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.castleKeep.entities.horizontal.relicGhostCard.entityTypeId=': 12,
+            'stages.castleKeep.entities.horizontal.relicGhostCard.params=': 19,
+            'stages.castleKeep.entities.vertical.relicGhostCard.entityTypeId=': 12,
+            'stages.castleKeep.entities.vertical.relicGhostCard.params=': 19,
+            'stages.castleKeep.constants.uniqueItemDrops.dropUnusedItem2=': '=ITEMID',
+        },
+    },
+    'Location - Castle Keep, Keep Area (Leap Stone)': {
+        'Relic': {
+            'stages.castleKeep.entities.horizontal.relicLeapStone.entityTypeId=': 11,
+            'stages.castleKeep.entities.horizontal.relicLeapStone.params=': '=RELICID',
+            'stages.castleKeep.entities.vertical.relicLeapStone.entityTypeId=': 11,
+            'stages.castleKeep.entities.vertical.relicLeapStone.params=': '=RELICID',
+        },
+    },
+    'Location - Castle Keep, Keep Area (Power of Mist)': {
+        'Relic': {
+            'stages.castleKeep.entities.horizontal.relicPowerOfMist.entityTypeId=': 11,
+            'stages.castleKeep.entities.horizontal.relicPowerOfMist.params=': '=RELICID',
+            'stages.castleKeep.entities.vertical.relicPowerOfMist.entityTypeId=': 11,
+            'stages.castleKeep.entities.vertical.relicPowerOfMist.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.castleKeep.entities.horizontal.relicPowerOfMist.entityTypeId=': 12,
+            'stages.castleKeep.entities.horizontal.relicPowerOfMist.params=': 17,
+            'stages.castleKeep.entities.vertical.relicPowerOfMist.entityTypeId=': 12,
+            'stages.castleKeep.entities.vertical.relicPowerOfMist.params=': 17,
+            'stages.castleKeep.constants.uniqueItemDrops.dropUnusedItem1=': '=ITEMID',
+        },
+    },
+    'Location - Catacombs, Spike Breaker Room (Spike Breaker)': {
+        'Relic': {
+            'stages.catacombs.entities.horizontal.itemSpikeBreaker.entityTypeId=': 11,
+            'stages.catacombs.entities.horizontal.itemSpikeBreaker.params=': '=RELICID',
+            'stages.catacombs.entities.vertical.itemSpikeBreaker.entityTypeId=': 11,
+            'stages.catacombs.entities.vertical.itemSpikeBreaker.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.catacombs.entities.horizontal.itemSpikeBreaker.entityTypeId=': 12,
+            'stages.catacombs.entities.horizontal.itemSpikeBreaker.params=': 16,
+            'stages.catacombs.entities.vertical.itemSpikeBreaker.entityTypeId=': 12,
+            'stages.catacombs.entities.vertical.itemSpikeBreaker.params=': 16,
+            'stages.catacombs.constants.uniqueItemDrops.dropSpikeBreaker=': '=ITEMID',
+        },
+    },
+    'Location - Clock Tower, Fire of Bat Room (Fire of Bat)': {
+        'Relic': {
+            'stages.clockTower.entities.horizontal.relicFireOfBat.entityTypeId=': 11,
+            'stages.clockTower.entities.horizontal.relicFireOfBat.params=': '=RELICID',
+            'stages.clockTower.entities.vertical.relicFireOfBat.entityTypeId=': 11,
+            'stages.clockTower.entities.vertical.relicFireOfBat.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.clockTower.entities.horizontal.relicFireOfBat.entityTypeId=': 12,
+            'stages.clockTower.entities.horizontal.relicFireOfBat.params=': 2,
+            'stages.clockTower.entities.vertical.relicFireOfBat.entityTypeId=': 12,
+            'stages.clockTower.entities.vertical.relicFireOfBat.params=': 2,
+            'stages.clockTower.constants.uniqueItemDrops.dropSpikeBreaker=': '=ITEMID',
+        },
+    },
+    'Location - Colosseum, Top of Elevator Shaft (Form of Mist)': {
+        'Relic': {
+            'stages.colosseum.entities.horizontal.relicFormOfMist.entityTypeId=': 11,
+            'stages.colosseum.entities.horizontal.relicFormOfMist.params=': '=RELICID',
+            'stages.colosseum.entities.vertical.relicFormOfMist.entityTypeId=': 11,
+            'stages.colosseum.entities.vertical.relicFormOfMist.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.colosseum.entities.horizontal.relicFormOfMist.entityTypeId=': 12,
+            'stages.colosseum.entities.horizontal.relicFormOfMist.params=': 2,
+            'stages.colosseum.entities.vertical.relicFormOfMist.entityTypeId=': 12,
+            'stages.colosseum.entities.vertical.relicFormOfMist.params=': 2,
+            'stages.colosseum.constants.uniqueItemDrops.dropUnusedItem=': '=ITEMID',
+        },
+    },
+    'Location - Long Library, Faerie Card Room (Faerie Card)': {
+        'Relic': {
+            'stages.longLibrary.entities.horizontal.relicFaerieCard.entityTypeId=': 11,
+            'stages.longLibrary.entities.horizontal.relicFaerieCard.params=': '=RELICID',
+            'stages.longLibrary.entities.vertical.relicFaerieCard.entityTypeId=': 11,
+            'stages.longLibrary.entities.vertical.relicFaerieCard.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.longLibrary.entities.horizontal.relicFaerieCard.entityTypeId=': 12,
+            'stages.longLibrary.entities.horizontal.relicFaerieCard.params=': 3,
+            'stages.longLibrary.entities.vertical.relicFaerieCard.entityTypeId=': 12,
+            'stages.longLibrary.entities.vertical.relicFaerieCard.params=': 3,
+            'stages.longLibrary.constants.uniqueItemDrops.unusedItemDrop2=': '=ITEMID',
+        },
+    },
+    'Location - Long Library, Lesser Demon Area (Soul of Bat)': {
+        'Relic': {
+            'stages.longLibrary.entities.horizontal.relicSoulOfBat.entityTypeId=': 11,
+            'stages.longLibrary.entities.horizontal.relicSoulOfBat.params=': '=RELICID',
+            'stages.longLibrary.entities.vertical.relicSoulOfBat.entityTypeId=': 11,
+            'stages.longLibrary.entities.vertical.relicSoulOfBat.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.longLibrary.entities.horizontal.relicSoulOfBat.entityTypeId=': 12,
+            'stages.longLibrary.entities.horizontal.relicSoulOfBat.params=': 0,
+            'stages.longLibrary.entities.vertical.relicSoulOfBat.entityTypeId=': 12,
+            'stages.longLibrary.entities.vertical.relicSoulOfBat.params=': 0,
+            'stages.longLibrary.constants.uniqueItemDrops.unusedItemDrop1=': '=ITEMID',
+        },
+    },
+    'Location - Long Library, Shop (Jewel of Open)': {
+        'Relic': {
+            'stages.longLibrary.constants.messages.shopItemName1.data=': '=RELICNAME',
+            'stages.longLibrary.constants.shopRelics.jewelOfOpen=': '=RELICID',
+            'stages.longLibrary.constants.shopMenuCheck.data=': '=RELICID_PLUS100',
+        },
+    },
+    'Location - Long Library, Spellbook Area (Faerie Scroll)': {
+        'Relic': {
+            'stages.longLibrary.entities.horizontal.relicFaerieScroll.entityTypeId=': 11,
+            'stages.longLibrary.entities.horizontal.relicFaerieScroll.params=': '=RELICID',
+            'stages.longLibrary.entities.vertical.relicFaerieScroll.entityTypeId=': 11,
+            'stages.longLibrary.entities.vertical.relicFaerieScroll.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.longLibrary.entities.horizontal.relicFaerieScroll.entityTypeId=': 12,
+            'stages.longLibrary.entities.horizontal.relicFaerieScroll.params=': 11,
+            'stages.longLibrary.entities.vertical.relicFaerieScroll.entityTypeId=': 12,
+            'stages.longLibrary.entities.vertical.relicFaerieScroll.params=': 11,
+            'stages.longLibrary.constants.uniqueItemDrops.unusedItemDrop3=': '=ITEMID',
+        },
+    },
+    'Location - Marble Gallery, Gravity Boots Room (Gravity Boots)': {
+        'Relic': {
+            'stages.marbleGallery.entities.horizontal.relicGravityBoots.entityTypeId=': 11,
+            'stages.marbleGallery.entities.horizontal.relicGravityBoots.params=': '=RELICID',
+            'stages.marbleGallery.entities.vertical.relicGravityBoots.entityTypeId=': 11,
+            'stages.marbleGallery.entities.vertical.relicGravityBoots.params=': '=RELICID',
+        },
+    },
+    'Location - Marble Gallery, Spirit Orb Room (Spirit Orb)': {
+        'Relic': {
+            'stages.marbleGallery.entities.horizontal.relicSpiritOrb.entityTypeId=': 11,
+            'stages.marbleGallery.entities.horizontal.relicSpiritOrb.params=': '=RELICID',
+            'stages.marbleGallery.entities.vertical.relicSpiritOrb.entityTypeId=': 11,
+            'stages.marbleGallery.entities.vertical.relicSpiritOrb.params=': '=RELICID',
+        },
+    },
+    "Location - Olrox's Quarters, Echo of Bat Room (Echo of Bat)": {
+        'Relic': {
+            'stages.olroxsQuarters.entities.horizontal.relicEchoOfBat.entityTypeId=': 11,
+            'stages.olroxsQuarters.entities.horizontal.relicEchoOfBat.params=': '=RELICID',
+            'stages.olroxsQuarters.entities.vertical.relicEchoOfBat.entityTypeId=': 11,
+            'stages.olroxsQuarters.entities.vertical.relicEchoOfBat.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.olroxsQuarters.entities.horizontal.relicEchoOfBat.entityTypeId=': 12,
+            'stages.olroxsQuarters.entities.horizontal.relicEchoOfBat.params=': 0,
+            'stages.olroxsQuarters.entities.vertical.relicEchoOfBat.entityTypeId=': 12,
+            'stages.olroxsQuarters.entities.vertical.relicEchoOfBat.params=': 0,
+            'stages.olroxsQuarters.constants.uniqueItemDrops.unusedItemDrop1=': '=ITEMID',
+        },
+    },
+    "Location - Olrox's Quarters, Sword Card Room (Sword Card)": {
+        'Relic': {
+            'stages.olroxsQuarters.entities.horizontal.relicSwordCard.entityTypeId=': 11,
+            'stages.olroxsQuarters.entities.horizontal.relicSwordCard.params=': '=RELICID',
+            'stages.olroxsQuarters.entities.vertical.relicSwordCard.entityTypeId=': 11,
+            'stages.olroxsQuarters.entities.vertical.relicSwordCard.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.olroxsQuarters.entities.horizontal.relicSwordCard.entityTypeId=': 12,
+            'stages.olroxsQuarters.entities.horizontal.relicSwordCard.params=': 2,
+            'stages.olroxsQuarters.entities.vertical.relicSwordCard.entityTypeId=': 12,
+            'stages.olroxsQuarters.entities.vertical.relicSwordCard.params=': 2,
+            'stages.olroxsQuarters.constants.uniqueItemDrops.unusedItemDrop2=': '=ITEMID',
+        },
+    },
+    'Location - Outer Wall, Elevator Shaft Room (Soul of Wolf)': {
+        'Relic': {
+            'stages.outerWall.entities.horizontal.relicSoulOfWolf.entityTypeId=': 11,
+            'stages.outerWall.entities.horizontal.relicSoulOfWolf.params=': '=RELICID',
+            'stages.outerWall.entities.vertical.relicSoulOfWolf.entityTypeId=': 11,
+            'stages.outerWall.entities.vertical.relicSoulOfWolf.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.outerWall.entities.horizontal.relicSoulOfWolf.entityTypeId=': 12,
+            'stages.outerWall.entities.horizontal.relicSoulOfWolf.params=': 7,
+            'stages.outerWall.entities.vertical.relicSoulOfWolf.entityTypeId=': 12,
+            'stages.outerWall.entities.vertical.relicSoulOfWolf.params=': 7,
+            'stages.outerWall.constants.uniqueItemDrops.unusedItemDrop=': '=ITEMID',
+        },
+    },
+    'Location - Royal Chapel, Silver Ring Room (Silver Ring)': {
+        'Relic': {
+            'stages.royalChapel.entities.horizontal.itemSilverRing.entityTypeId=': 11,
+            'stages.royalChapel.entities.horizontal.itemSilverRing.params=': '=RELICID',
+            'stages.royalChapel.entities.vertical.itemSilverRing.entityTypeId=': 11,
+            'stages.royalChapel.entities.vertical.itemSilverRing.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.royalChapel.entities.horizontal.itemSilverRing.entityTypeId=': 12,
+            'stages.royalChapel.entities.horizontal.itemSilverRing.params=': 2,
+            'stages.royalChapel.entities.vertical.itemSilverRing.entityTypeId=': 12,
+            'stages.royalChapel.entities.vertical.itemSilverRing.params=': 2,
+            'stages.royalChapel.constants.uniqueItemDrops.dropSilverRing=': '=ITEMID',
+        },
+    },
+    'Location - Underground Caverns, False Save Room (Gold Ring)': {
+        'Relic': {
+            'stages.undergroundCaverns.functions.spawnGoldRing.0x0429FA78=': 11,
+            'stages.undergroundCaverns.functions.spawnGoldRing.0x0429FA8C=': '=RELICID',
+        },
+        'Item': {
+            'stages.bossScylla.constants.uniqueItemDrops.dropGoldRing=': '=ITEMID',
+            'stages.undergroundCaverns.constants.uniqueItemDrops.dropGoldRing=': '=ITEMID',
+        },
+    },
+    'Location - Underground Caverns, Holy Symbol Room (Holy Symbol)': {
+        'Relic': {
+            'stages.undergroundCaverns.entities.horizontal.relicHolySymbol.entityTypeId=': 11,
+            'stages.undergroundCaverns.entities.horizontal.relicHolySymbol.params=': '=RELICID',
+            'stages.undergroundCaverns.entities.vertical.relicHolySymbol.entityTypeId=': 11,
+            'stages.undergroundCaverns.entities.vertical.relicHolySymbol.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.undergroundCaverns.entities.horizontal.relicHolySymbol.entityTypeId=': 12,
+            'stages.undergroundCaverns.entities.horizontal.relicHolySymbol.params=': 3,
+            'stages.undergroundCaverns.entities.vertical.relicHolySymbol.entityTypeId=': 12,
+            'stages.undergroundCaverns.entities.vertical.relicHolySymbol.params=': 3,
+            'stages.undergroundCaverns.constants.uniqueItemDrops.dropUnusedItem1=': '=ITEMID',
+        },
+    },
+    'Location - Underground Caverns, Merman Statue Room (Merman Statue)': {
+        'Relic': {
+            'stages.undergroundCaverns.entities.horizontal.relicMermanStatue.entityTypeId=': 11,
+            'stages.undergroundCaverns.entities.horizontal.relicMermanStatue.params=': '=RELICID',
+            'stages.undergroundCaverns.entities.vertical.relicMermanStatue.entityTypeId=': 11,
+            'stages.undergroundCaverns.entities.vertical.relicMermanStatue.params=': '=RELICID',
+        },
+        'Item': {
+            'stages.undergroundCaverns.entities.horizontal.relicMermanStatue.entityTypeId=': 12,
+            'stages.undergroundCaverns.entities.horizontal.relicMermanStatue.params=': 8,
+            'stages.undergroundCaverns.entities.vertical.relicMermanStatue.entityTypeId=': 12,
+            'stages.undergroundCaverns.entities.vertical.relicMermanStatue.params=': 8,
+            'stages.undergroundCaverns.constants.uniqueItemDrops.dropUnusedItem2=': '=ITEMID',
+        },
+    },
+}
 
 starting_equipment = {
     'Special - Starting Equipment (Alucard Mail)': {
@@ -787,12 +1098,15 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # Merge - Quest Rewards (Unique Item Drops)
+        # Merge - Quest Rewards (Minor Locations)
         merge = {}
         for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
             if not quest_name.startswith('Location - '):
                 continue
+            if quest_name in major_locations:
+                continue
             if not reward_name.startswith('Item - '):
+                print(reward_name, 'could not be placed at', quest_name)
                 continue
             (stage_property, location_property) = (None, None)
             if quest_name in unique_item_drops:
@@ -832,47 +1146,33 @@ if __name__ == '__main__':
             'merge': merge,
         }
         target['changes'].append(current_change)
-        # Merge - Quest Rewards (Relic Orbs)
+        # Merge - Quest Rewards (Major Locations)
         merge = {}
         for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
-            if not quest_name.startswith('Location - '):
+            if quest_name not in major_locations:
                 continue
-            if not reward_name.startswith('Relic - '):
+            reward_type = reward_name.split(' - ')[0]
+            if reward_type not in major_locations[quest_name]:
+                print(reward_name, 'could not be placed at', quest_name)
                 continue
-            if quest_name == 'Location - Long Library, Shop (Jewel of Open)':
+            # if quest_name == 'Location - Long Library, Shop (Jewel of Open)':
                 # Jewel of Open needs to be handled differently from most other relics
-                continue
-            (stage_name, location_name) = quest_name[len('Location - '):-1].split(' (')
-            stage_property = stage_name.replace('-', '').replace("'", '').split(', ')[0]
-            stage_property = ''.join(stage_property.split(' '))
-            stage_property = stage_property[0].lower() + stage_property[1:]
-            location_property = location_name.replace(' of ', ' Of ').split(', ')[0]
-            location_property = 'relic' + ''.join(location_property.split(' '))
+                # continue
             reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
             reward_property = ''.join(reward_property.split(' '))
             reward_property = reward_property[0].lower() + reward_property[1:]
-            stage_properties = [
-                stage_property,
-            ]
-            if stage_property == 'castleEntrance':
-                stage_properties.append('castleEntranceRevisited')
-            for stage_property in stage_properties:
-                if 'stages' not in merge:
-                    merge['stages'] = {}
-                if stage_property not in merge['stages']:
-                    merge['stages'][stage_property] = {}
-                if 'entities' not in merge['stages'][stage_property]:
-                    merge['stages'][stage_property]['entities'] = {}
-                if 'horizontal' not in merge['stages'][stage_property]['entities']:
-                    merge['stages'][stage_property]['entities']['horizontal'] = {}
-                merge['stages'][stage_property]['entities']['horizontal'][location_property] = {
-                    'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
-                }
-                if 'vertical' not in merge['stages'][stage_property]['entities']:
-                    merge['stages'][stage_property]['entities']['vertical'] = {}
-                merge['stages'][stage_property]['entities']['vertical'][location_property] = {
-                    'params=': aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property),
-                }
+            for (property_key, lookup_key) in major_locations[quest_name][reward_type].items():
+                property_value = lookup_key
+                if isinstance(lookup_key, str):
+                    if lookup_key.startswith('=RELICID'):
+                        property_value = aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property)
+                    elif lookup_key.startswith('=RELICNAME'):
+                        property_value = reward_name.split(' - ')[1]
+                    elif lookup_key.startswith('=ITEMID'):
+                        property_value = aliases.get('_values', {}).get('itemIds', {}).get(reward_property, reward_property)
+                    if lookup_key.endswith('_PLUS100'):
+                        property_value += 100
+                merge[property_key] = property_value
         current_change = {
             'changeType': 'merge',
             'description': [
@@ -954,40 +1254,6 @@ if __name__ == '__main__':
             'changeType': 'merge',
             'description': [
                 'Starting rewards',
-            ],
-            'merge': merge,
-        }
-        target['changes'].append(current_change)
-        # Jewel of Open
-        merge = {}
-        for (quest_name, reward_name) in source['Changes']['Quest Rewards'].items():
-            if quest_name != 'Location - Long Library, Shop (Jewel of Open)':
-                continue
-            if not reward_name.startswith('Relic - '):
-                continue
-            reward_property = reward_name.replace('-', '').replace("'", '').replace('(', '').replace(')', '').replace(' of ', ' Of ').replace(' and ', ' And ')
-            reward_property = ''.join(reward_property.split(' '))
-            reward_property = reward_property[0].lower() + reward_property[1:]
-            if 'stages' not in merge:
-                merge['stages'] = {}
-            if 'longLibrary' not in merge['stages']:
-                merge['stages']['longLibrary'] = {}
-            if 'constants' not in merge['stages']['longLibrary']:
-                merge['stages']['longLibrary']['constants'] = {}
-            if 'messages' not in merge['stages']['longLibrary']['constants']:
-                merge['stages']['longLibrary']['constants']['messages'] = {}
-            relic_id = aliases.get('_values', {}).get('relicIds', {}).get(reward_property, reward_property)
-            relic_name = reward_name.split(' - ')[1]
-            merge['stages']['longLibrary']['constants']['messages']['shopItemName1.data='] = relic_name
-            merge['stages']['longLibrary']['constants']['shopRelics.data='] = [
-                relic_id,
-                None,
-            ]
-            merge['stages']['longLibrary']['constants']['shopMenuCheck.data='] = 100 + relic_id
-        current_change = {
-            'changeType': 'merge',
-            'description': [
-                'Relic Orbs',
             ],
             'merge': merge,
         }
